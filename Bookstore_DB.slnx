@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Bookstore_DB/Bookstore_DB.sqlproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
