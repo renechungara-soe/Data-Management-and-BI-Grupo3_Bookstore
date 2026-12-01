@@ -1,0 +1,20 @@
+CREATE TABLE [dbo].[FactOrderLine] (
+    [OrderLineSK]       BIGINT         IDENTITY(1,1) NOT NULL,
+    [SourceLineID]      INT            NOT NULL,
+    [SourceOrderID]     INT            NOT NULL,
+    [OrderDateKey]      INT            NOT NULL,
+    [BookSK]            INT            NOT NULL,
+    [CustomerSK]        INT            NULL,
+    [AddressSK]         INT            NULL,
+    [ShippingMethodSK]  INT            NULL,
+    [LineAmount]        DECIMAL(12,2)  NULL,
+    [LineCount]         TINYINT        NOT NULL CONSTRAINT [DF_FactOrderLine_LineCount] DEFAULT (1),
+    CONSTRAINT [PK_FactOrderLine] PRIMARY KEY CLUSTERED ([OrderLineSK]),
+    CONSTRAINT [UQ_FactOrderLine_SourceLineID] UNIQUE ([SourceLineID]),
+    CONSTRAINT [FK_FactOrderLine_Date] FOREIGN KEY ([OrderDateKey]) REFERENCES [dbo].[DimDate] ([DateKey]),
+    CONSTRAINT [FK_FactOrderLine_Book] FOREIGN KEY ([BookSK]) REFERENCES [dbo].[DimBook] ([BookSK]),
+    CONSTRAINT [FK_FactOrderLine_Customer] FOREIGN KEY ([CustomerSK]) REFERENCES [dbo].[DimCustomer] ([CustomerSK]),
+    CONSTRAINT [FK_FactOrderLine_Address] FOREIGN KEY ([AddressSK]) REFERENCES [dbo].[DimAddress] ([AddressSK]),
+    CONSTRAINT [FK_FactOrderLine_Shipping] FOREIGN KEY ([ShippingMethodSK]) REFERENCES [dbo].[DimShippingMethod] ([ShippingMethodSK]),
+    CONSTRAINT [CK_FactOrderLine_LineCount] CHECK ([LineCount] = 1)
+);
