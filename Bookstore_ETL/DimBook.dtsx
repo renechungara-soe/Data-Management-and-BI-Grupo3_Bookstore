@@ -1,0 +1,1096 @@
+<?xml version='1.0' encoding='utf-8'?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" DTS:refId="Package" DTS:CreationDate="12/3/2026 11:55:21 AM" DTS:CreationName="Microsoft.Package" DTS:CreatorComputerName="MICHEL" DTS:CreatorName="MICHEL\HP" DTS:DTSID="{BDA3E1C4-FBAC-492D-9CAF-236A2CADB468}" DTS:ExecutableType="Microsoft.Package" DTS:LastModifiedProductVersion="17.0.1016.0" DTS:LocaleID="3082" DTS:ObjectName="DimBook" DTS:PackageType="5" DTS:VersionBuild="1" DTS:VersionGUID="{600093EA-931A-439F-A24D-CC41180CA7CB}">
+
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+
+  <DTS:ConnectionManagers>
+
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[Destino.Bookstore_DW]" DTS:CreationName="OLEDB" DTS:DTSID="{DA53A02A-2980-41CB-B974-067EB4BCADAF}" DTS:ObjectName="Destino.Bookstore_DW">
+
+      <DTS:ObjectData>
+
+        <DTS:ConnectionManager DTS:ConnectRetryCount="1" DTS:ConnectRetryInterval="5" DTS:ConnectionString="Data Source=.\SERVER1;Initial Catalog=Bookstore_DW;Provider=MSOLEDBSQL;Integrated Security=SSPI;Trust Server Certificate=True;" />
+
+      </DTS:ObjectData>
+
+    </DTS:ConnectionManager>
+
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[Origen.Bookstore]" DTS:CreationName="OLEDB" DTS:DTSID="{BEB91C32-4B14-41D8-A068-08E748F5FD71}" DTS:ObjectName="Origen.Bookstore">
+
+      <DTS:ObjectData>
+
+        <DTS:ConnectionManager DTS:ConnectRetryCount="1" DTS:ConnectRetryInterval="5" DTS:ConnectionString="Data Source=.\SERVER1;Initial Catalog=Bookstore;Provider=MSOLEDBSQL;Integrated Security=SSPI;Trust Server Certificate=True;" />
+
+      </DTS:ObjectData>
+
+    </DTS:ConnectionManager>
+
+  </DTS:ConnectionManagers>
+
+  <DTS:Variables>
+
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{F1AF09D4-BF93-4521-8422-F40E60B30BEC}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="DBTSValue">
+
+      <DTS:VariableValue DTS:DataType="20">0</DTS:VariableValue>
+
+    </DTS:Variable>
+
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{C3DC48F1-2D9D-4AC4-B6E2-14717BB0BFDA}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="LastRowValue">
+
+      <DTS:VariableValue DTS:DataType="20">0</DTS:VariableValue>
+
+    </DTS:Variable>
+
+  </DTS:Variables>
+
+  <DTS:Executables>
+
+    <DTS:Executable DTS:refId="Package\Add New DimBook" DTS:CreationName="Microsoft.Pipeline" DTS:Description="Data Flow Task" DTS:DTSID="{DDD42E1A-ADD2-420F-BC6B-4914915BA57C}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="Add New DimBook" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+
+      <DTS:Variables />
+
+      <DTS:ObjectData>
+
+        <pipeline version="1">
+
+          <components>
+
+            <component refId="Package\Add New DimBook\Add New DimBook" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination" name="Add New DimBook" usesDispositions="true" version="4">
+
+              <properties>
+
+                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+
+                <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[DimBook]</property>
+
+                <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable" />
+
+                <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor" />
+
+                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+
+                <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+
+                <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+
+                <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on." name="FastLoadKeepIdentity">false</property>
+
+                <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on." name="FastLoadKeepNulls">false</property>
+
+                <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+
+                <property dataType="System.Int32" description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on." name="FastLoadMaxInsertCommitSize">2147483647</property>
+
+              </properties>
+
+              <connections>
+
+                <connection refId="Package\Add New DimBook\Add New DimBook.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Destino.Bookstore_DW]" connectionManagerRefId="Package.ConnectionManagers[Destino.Bookstore_DW]" description="The OLE DB runtime connection used to access the database." name="OleDbConnection" />
+
+              </connections>
+
+              <inputs>
+
+                <input refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+
+                  <inputColumns><inputColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].Columns[BookID]" cachedDataType="i4" cachedName="BookID" externalMetadataColumnId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[BookID]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[BookID]" />
+
+                    <inputColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].Columns[Title]" cachedDataType="str" cachedName="Title" externalMetadataColumnId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[Title]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[Title]" cachedLength="400" cachedCodepage="1252" />
+
+                    <inputColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].Columns[ISBN13]" cachedDataType="str" cachedName="ISBN13" externalMetadataColumnId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[ISBN13]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[ISBN13]" cachedLength="13" cachedCodepage="1252" />
+
+                    <inputColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].Columns[LanguageCode]" cachedDataType="str" cachedName="LanguageCode" externalMetadataColumnId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[LanguageCode]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[LanguageCode]" cachedLength="8" cachedCodepage="1252" />
+
+                    <inputColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].Columns[LanguageName]" cachedDataType="str" cachedName="LanguageName" externalMetadataColumnId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[LanguageName]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[LanguageName]" cachedLength="50" cachedCodepage="1252" />
+
+                    <inputColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].Columns[NumberOfPages]" cachedDataType="i4" cachedName="NumberOfPages" externalMetadataColumnId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[NumberOfPages]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[NumberOfPages]" />
+
+                    <inputColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].Columns[PublicationDate]" cachedDataType="dbDate" cachedName="PublicationDate" externalMetadataColumnId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[PublicationDate]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[PublicationDate]" />
+
+                    <inputColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].Columns[PublisherName]" cachedDataType="str" cachedName="PublisherName" externalMetadataColumnId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[PublisherName]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[PublisherName]" cachedLength="400" cachedCodepage="1252" />
+
+                    </inputColumns><externalMetadataColumns><externalMetadataColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[BookSK]" dataType="i4" name="BookSK" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[BookID]" dataType="i4" name="BookID" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[Title]" dataType="str" name="Title" length="400" codePage="1252" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[ISBN13]" dataType="str" name="ISBN13" length="13" codePage="1252" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[LanguageCode]" dataType="str" name="LanguageCode" length="8" codePage="1252" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[LanguageName]" dataType="str" name="LanguageName" length="50" codePage="1252" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[NumberOfPages]" dataType="i4" name="NumberOfPages" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[PublicationDate]" dataType="dbDate" name="PublicationDate" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input].ExternalColumns[PublisherName]" dataType="str" name="PublisherName" length="400" codePage="1252" />
+
+                    </externalMetadataColumns></input>
+
+              </inputs>
+
+              <outputs>
+
+                <output refId="Package\Add New DimBook\Add New DimBook.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input]">
+
+                  <outputColumns>
+
+                    <outputColumn refId="Package\Add New DimBook\Add New DimBook.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Add New DimBook\Add New DimBook.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+
+                    <outputColumn refId="Package\Add New DimBook\Add New DimBook.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Add New DimBook\Add New DimBook.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+
+                  </outputColumns>
+
+                  <externalMetadataColumns />
+
+                </output>
+
+              </outputs>
+
+            </component>
+
+            <component refId="Package\Add New DimBook\Get Row Changes" componentClassID="Microsoft.OLEDBSource" contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7" description="OLE DB Source" name="Get Row Changes" usesDispositions="true" version="7">
+
+              <properties>
+
+                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+
+                <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset" />
+
+                <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable" />
+
+                <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT b.book_id AS BookID,b.title AS Title,b.isbn13 AS ISBN13,l.language_code AS LanguageCode,l.language_name AS LanguageName,b.num_pages AS NumberOfPages,b.publication_date AS PublicationDate,p.publisher_name AS PublisherName FROM dbo.book b LEFT JOIN dbo.book_language l ON l.language_id=b.language_id LEFT JOIN dbo.publisher p ON p.publisher_id=b.publisher_id CROSS APPLY (SELECT MAX(v.rv) AS maxrv FROM (VALUES (CONVERT(bigint,b.rowversion)),(CONVERT(bigint,l.rowversion)),(CONVERT(bigint,p.rowversion))) v(rv)) change WHERE change.maxrv &gt; ? AND change.maxrv &lt;= ?</property>
+
+                <property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable" />
+
+                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+
+                <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+
+                <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
+
+                <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping">"@startRow:Input",{C3DC48F1-2D9D-4AC4-B6E2-14717BB0BFDA};"@endRow:Input",{F1AF09D4-BF93-4521-8422-F40E60B30BEC};</property>
+
+              </properties>
+
+              <connections>
+
+                <connection refId="Package\Add New DimBook\Get Row Changes.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Origen.Bookstore]" connectionManagerRefId="Package.ConnectionManagers[Origen.Bookstore]" description="The OLE DB runtime connection used to access the database." name="OleDbConnection" />
+
+              </connections>
+
+              <outputs>
+
+                <output refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output]" name="OLE DB Source Output">
+
+                  <outputColumns><outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[BookID]" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[BookID]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[BookID]" name="BookID" truncationRowDisposition="FailComponent" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[Title]" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[Title]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[Title]" name="Title" truncationRowDisposition="FailComponent" length="400" codePage="1252" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[ISBN13]" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[ISBN13]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[ISBN13]" name="ISBN13" truncationRowDisposition="FailComponent" length="13" codePage="1252" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[LanguageCode]" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[LanguageCode]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[LanguageCode]" name="LanguageCode" truncationRowDisposition="FailComponent" length="8" codePage="1252" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[LanguageName]" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[LanguageName]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[LanguageName]" name="LanguageName" truncationRowDisposition="FailComponent" length="50" codePage="1252" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[NumberOfPages]" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[NumberOfPages]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[NumberOfPages]" name="NumberOfPages" truncationRowDisposition="FailComponent" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[PublicationDate]" dataType="dbDate" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[PublicationDate]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[PublicationDate]" name="PublicationDate" truncationRowDisposition="FailComponent" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[PublisherName]" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[PublisherName]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[PublisherName]" name="PublisherName" truncationRowDisposition="FailComponent" length="400" codePage="1252" />
+
+                    </outputColumns><externalMetadataColumns><externalMetadataColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[BookID]" dataType="i4" name="BookID" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[Title]" dataType="str" name="Title" length="400" codePage="1252" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[ISBN13]" dataType="str" name="ISBN13" length="13" codePage="1252" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[LanguageCode]" dataType="str" name="LanguageCode" length="8" codePage="1252" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[LanguageName]" dataType="str" name="LanguageName" length="50" codePage="1252" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[NumberOfPages]" dataType="i4" name="NumberOfPages" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[PublicationDate]" dataType="dbDate" name="PublicationDate" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[PublisherName]" dataType="str" name="PublisherName" length="400" codePage="1252" />
+
+                    </externalMetadataColumns></output>
+
+                <output refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output]" isErrorOut="true" name="OLE DB Source Error Output">
+
+                  <outputColumns><outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[BookID]" dataType="i4" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[BookID]" name="BookID" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[Title]" dataType="str" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[Title]" name="Title" length="400" codePage="1252" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ISBN13]" dataType="str" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ISBN13]" name="ISBN13" length="13" codePage="1252" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[LanguageCode]" dataType="str" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[LanguageCode]" name="LanguageCode" length="8" codePage="1252" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[LanguageName]" dataType="str" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[LanguageName]" name="LanguageName" length="50" codePage="1252" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[NumberOfPages]" dataType="i4" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[NumberOfPages]" name="NumberOfPages" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[PublicationDate]" dataType="dbDate" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[PublicationDate]" name="PublicationDate" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[PublisherName]" dataType="str" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[PublisherName]" name="PublisherName" length="400" codePage="1252" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+
+                    <outputColumn refId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+
+                  </outputColumns><externalMetadataColumns />
+
+                </output>
+
+              </outputs>
+
+            </component>
+
+            <component refId="Package\Add New DimBook\Load staging" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination" name="Load staging" usesDispositions="true" version="4">
+
+              <properties>
+
+                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+
+                <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[StageDimBook]</property>
+
+                <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable" />
+
+                <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor" />
+
+                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+
+                <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+
+                <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+
+                <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on." name="FastLoadKeepIdentity">false</property>
+
+                <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on." name="FastLoadKeepNulls">false</property>
+
+                <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+
+                <property dataType="System.Int32" description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on." name="FastLoadMaxInsertCommitSize">2147483647</property>
+
+              </properties>
+
+              <connections>
+
+                <connection refId="Package\Add New DimBook\Load staging.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Destino.Bookstore_DW]" connectionManagerRefId="Package.ConnectionManagers[Destino.Bookstore_DW]" description="The OLE DB runtime connection used to access the database." name="OleDbConnection" />
+
+              </connections>
+
+              <inputs>
+
+                <input refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+
+                  <inputColumns><inputColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].Columns[ExistingKey]" cachedDataType="i4" cachedName="ExistingKey" externalMetadataColumnId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[BookSK]" lineageId="Package\Add New DimBook\Lookup.Outputs[Lookup Match Output].Columns[ExistingKey]" />
+
+                    <inputColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].Columns[Title]" cachedDataType="str" cachedName="Title" externalMetadataColumnId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[Title]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[Title]" cachedLength="400" cachedCodepage="1252" />
+
+                    <inputColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].Columns[ISBN13]" cachedDataType="str" cachedName="ISBN13" externalMetadataColumnId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[ISBN13]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[ISBN13]" cachedLength="13" cachedCodepage="1252" />
+
+                    <inputColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].Columns[LanguageCode]" cachedDataType="str" cachedName="LanguageCode" externalMetadataColumnId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[LanguageCode]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[LanguageCode]" cachedLength="8" cachedCodepage="1252" />
+
+                    <inputColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].Columns[LanguageName]" cachedDataType="str" cachedName="LanguageName" externalMetadataColumnId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[LanguageName]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[LanguageName]" cachedLength="50" cachedCodepage="1252" />
+
+                    <inputColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].Columns[NumberOfPages]" cachedDataType="i4" cachedName="NumberOfPages" externalMetadataColumnId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[NumberOfPages]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[NumberOfPages]" />
+
+                    <inputColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].Columns[PublicationDate]" cachedDataType="dbDate" cachedName="PublicationDate" externalMetadataColumnId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[PublicationDate]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[PublicationDate]" />
+
+                    <inputColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].Columns[PublisherName]" cachedDataType="str" cachedName="PublisherName" externalMetadataColumnId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[PublisherName]" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[PublisherName]" cachedLength="400" cachedCodepage="1252" />
+
+                    </inputColumns><externalMetadataColumns><externalMetadataColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[BookSK]" dataType="i4" name="BookSK" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[Title]" dataType="str" name="Title" length="400" codePage="1252" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[ISBN13]" dataType="str" name="ISBN13" length="13" codePage="1252" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[LanguageCode]" dataType="str" name="LanguageCode" length="8" codePage="1252" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[LanguageName]" dataType="str" name="LanguageName" length="50" codePage="1252" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[NumberOfPages]" dataType="i4" name="NumberOfPages" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[PublicationDate]" dataType="dbDate" name="PublicationDate" />
+
+                    <externalMetadataColumn refId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[PublisherName]" dataType="str" name="PublisherName" length="400" codePage="1252" />
+
+                    </externalMetadataColumns></input>
+
+              </inputs>
+
+              <outputs>
+
+                <output refId="Package\Add New DimBook\Load staging.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input]">
+
+                  <outputColumns>
+
+                    <outputColumn refId="Package\Add New DimBook\Load staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Add New DimBook\Load staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+
+                    <outputColumn refId="Package\Add New DimBook\Load staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Add New DimBook\Load staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+
+                  </outputColumns>
+
+                  <externalMetadataColumns />
+
+                </output>
+
+              </outputs>
+
+            </component>
+
+            <component refId="Package\Add New DimBook\Lookup" componentClassID="Microsoft.Lookup" contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6" description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory." name="Lookup" usesDispositions="true" version="6">
+
+              <properties>
+
+                <property dataType="System.String" description="Specifies the SQL statement that generates the lookup table." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT BookID AS NaturalKey,BookSK AS ExistingKey FROM dbo.DimBook</property>
+
+                <property dataType="System.String" description="Specifies a SQL statement that uses parameters to generate the lookup table." expressionType="Notify" name="SqlCommandParam" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT * FROM (SELECT BookID AS NaturalKey,BookSK AS ExistingKey FROM dbo.DimBook) refTable WHERE refTable.NaturalKey = ?</property>
+
+                <property dataType="System.Int32" description="Specifies the type of connection used to access the reference dataset." name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+
+                <property dataType="System.Int32" description="Specifies the cache type of the lookup table." name="CacheType" typeConverter="CacheType">0</property>
+
+                <property dataType="System.Int32" description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set." name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">1</property>
+
+                <property dataType="System.Int32" description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset." name="NoMatchCachePercentage">0</property>
+
+                <property dataType="System.Int32" description="Maximum Memory Usage for Reference Cache on a 32 bit platform." name="MaxMemoryUsage">25</property>
+
+                <property dataType="System.Int64" description="Maximum Memory Usage for Reference Cache on a 64 bit platform." name="MaxMemoryUsage64">25</property>
+
+                <property dataType="System.String" description="Indicates whether to reference metadata in an XML format." name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="NaturalKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ExistingKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+
+                <property containsID="true" dataType="System.String" description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons." name="ParameterMap">#{Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[BookID]};</property>
+
+                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+
+                <property dataType="System.Boolean" description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used." name="TreatDuplicateKeysAsError">false</property>
+
+              </properties>
+
+              <connections>
+
+                <connection refId="Package\Add New DimBook\Lookup.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Destino.Bookstore_DW]" connectionManagerRefId="Package.ConnectionManagers[Destino.Bookstore_DW]" description="Connection manager used to access lookup data." name="OleDbConnection" />
+
+              </connections>
+
+              <inputs>
+
+                <input refId="Package\Add New DimBook\Lookup.Inputs[Lookup Input]" name="Lookup Input">
+
+                  <inputColumns>
+
+                    <inputColumn refId="Package\Add New DimBook\Lookup.Inputs[Lookup Input].Columns[BookID]" cachedDataType="i4" cachedName="BookID" lineageId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output].Columns[BookID]">
+
+                      <properties>
+
+                        <property dataType="System.String" description="Specifies the column in the reference table that a column joins." name="JoinToReferenceColumn">NaturalKey</property>
+
+                        <property dataType="System.Null" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn" />
+
+                      </properties>
+
+                    </inputColumn>
+
+                  </inputColumns>
+
+                  <externalMetadataColumns />
+
+                </input>
+
+              </inputs>
+
+              <outputs>
+
+                <output refId="Package\Add New DimBook\Lookup.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\Add New DimBook\Lookup.Inputs[Lookup Input]">
+
+                  <outputColumns>
+
+                    <outputColumn refId="Package\Add New DimBook\Lookup.Outputs[Lookup Match Output].Columns[ExistingKey]" dataType="i4" errorOrTruncationOperation="Copy Column" lineageId="Package\Add New DimBook\Lookup.Outputs[Lookup Match Output].Columns[ExistingKey]" name="ExistingKey" truncationRowDisposition="FailComponent">
+
+                      <properties>
+
+                        <property dataType="System.String" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn">ExistingKey</property>
+
+                      </properties>
+
+                    </outputColumn>
+
+                  </outputColumns>
+
+                  <externalMetadataColumns />
+
+                </output>
+
+                <output refId="Package\Add New DimBook\Lookup.Outputs[Lookup No Match Output]" description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\Add New DimBook\Lookup.Inputs[Lookup Input]">
+
+                  <externalMetadataColumns />
+
+                </output>
+
+                <output refId="Package\Add New DimBook\Lookup.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\Add New DimBook\Lookup.Inputs[Lookup Input]">
+
+                  <outputColumns>
+
+                    <outputColumn refId="Package\Add New DimBook\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Add New DimBook\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+
+                    <outputColumn refId="Package\Add New DimBook\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Add New DimBook\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+
+                  </outputColumns>
+
+                  <externalMetadataColumns />
+
+                </output>
+
+              </outputs>
+
+            </component>
+
+          </components>
+
+          <paths>
+
+            <path refId="Package\Add New DimBook.Paths[Lookup Match Output]" endId="Package\Add New DimBook\Load staging.Inputs[OLE DB Destination Input]" name="Lookup Match Output" startId="Package\Add New DimBook\Lookup.Outputs[Lookup Match Output]" />
+
+            <path refId="Package\Add New DimBook.Paths[Lookup No Match Output]" endId="Package\Add New DimBook\Add New DimBook.Inputs[OLE DB Destination Input]" name="Lookup No Match Output" startId="Package\Add New DimBook\Lookup.Outputs[Lookup No Match Output]" />
+
+            <path refId="Package\Add New DimBook.Paths[OLE DB Source Output]" endId="Package\Add New DimBook\Lookup.Inputs[Lookup Input]" name="OLE DB Source Output" startId="Package\Add New DimBook\Get Row Changes.Outputs[OLE DB Source Output]" />
+
+          </paths>
+
+        </pipeline>
+
+      </DTS:ObjectData>
+
+    </DTS:Executable>
+
+    <DTS:Executable DTS:refId="Package\Get Database Last Change" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{68393DCE-B59C-46D7-B282-DE3F1EDD4113}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Get Database Last Change" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+
+      <DTS:Variables />
+
+      <DTS:ObjectData>
+
+        <SQLTask:SqlTaskData SQLTask:Connection="{BEB91C32-4B14-41D8-A068-08E748F5FD71}" SQLTask:SqlStatementSource="SELECT CONVERT(bigint,MIN_ACTIVE_ROWVERSION())-1 AS dbts" SQLTask:ResultType="ResultSetType_SingleRow">
+
+          <SQLTask:ResultBinding SQLTask:ResultName="dbts" SQLTask:DtsVariableName="User::DBTSValue" />
+
+        </SQLTask:SqlTaskData>
+
+      </DTS:ObjectData>
+
+    </DTS:Executable>
+
+    <DTS:Executable DTS:refId="Package\Get Last DimBook change" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{BF1DC996-125B-4560-9700-1FC0D7E69197}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Get Last DimBook change" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+
+      <DTS:Variables />
+
+      <DTS:ObjectData>
+
+        <SQLTask:SqlTaskData SQLTask:Connection="{DA53A02A-2980-41CB-B974-067EB4BCADAF}" SQLTask:SqlStatementSource="SELECT LastRowVersion FROM dbo.ETLWatermark WHERE PipelineName='DimBook'" SQLTask:ResultType="ResultSetType_SingleRow">
+
+          <SQLTask:ResultBinding SQLTask:ResultName="LastRowVersion" SQLTask:DtsVariableName="User::LastRowValue" />
+
+        </SQLTask:SqlTaskData>
+
+      </DTS:ObjectData>
+
+    </DTS:Executable>
+
+    <DTS:Executable DTS:refId="Package\Initialize staging table" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{49E2200F-850C-4EA5-946E-10A14AF8F944}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Initialize staging table" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+
+      <DTS:Variables />
+
+      <DTS:ObjectData>
+
+        <SQLTask:SqlTaskData SQLTask:Connection="{DA53A02A-2980-41CB-B974-067EB4BCADAF}" SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.StageDimBook;" />
+
+      </DTS:ObjectData>
+
+    </DTS:Executable>
+
+    <DTS:Executable DTS:refId="Package\Sync DimBook Data" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{7AD4B904-6129-4E17-9ADF-48356162B047}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Sync DimBook Data" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+
+      <DTS:Variables />
+
+      <DTS:ObjectData>
+
+        <SQLTask:SqlTaskData SQLTask:Connection="{DA53A02A-2980-41CB-B974-067EB4BCADAF}" SQLTask:SqlStatementSource="EXEC dbo.SyncStageDimBook;" />
+
+      </DTS:ObjectData>
+
+    </DTS:Executable>
+
+    <DTS:Executable DTS:refId="Package\Update LastRowVersion" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{F6B5E93C-1BBA-4962-BE9C-16C09A0157F1}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Update LastRowVersion" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+
+      <DTS:Variables />
+
+      <DTS:ObjectData>
+
+        <SQLTask:SqlTaskData SQLTask:Connection="{DA53A02A-2980-41CB-B974-067EB4BCADAF}" SQLTask:SqlStatementSource="UPDATE dbo.ETLWatermark SET LastRowVersion=?,LastSuccessAt=SYSUTCDATETIME() WHERE PipelineName='DimBook';">
+
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::DBTSValue" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+
+        </SQLTask:SqlTaskData>
+
+      </DTS:ObjectData>
+
+    </DTS:Executable>
+
+  </DTS:Executables>
+
+  <DTS:PrecedenceConstraints>
+
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{47985361-5BD6-4FA6-A123-290E33C0D02D}" DTS:From="Package\Get Database Last Change" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\Get Last DimBook change" />
+
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 1]" DTS:CreationName="" DTS:DTSID="{6D919DA4-017D-4A8E-ADE6-3375123FA838}" DTS:From="Package\Get Last DimBook change" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 1" DTS:To="Package\Initialize staging table" />
+
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 2]" DTS:CreationName="" DTS:DTSID="{63B4DEDF-B8D7-4CA4-97C2-5E9457B94432}" DTS:From="Package\Initialize staging table" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 2" DTS:To="Package\Add New DimBook" />
+
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 3]" DTS:CreationName="" DTS:DTSID="{3049E932-1525-4521-92E3-6A5E78B9C5B9}" DTS:From="Package\Add New DimBook" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 3" DTS:To="Package\Sync DimBook Data" />
+
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 4]" DTS:CreationName="" DTS:DTSID="{A03DD559-6172-4F34-965F-ACE8BB72E56A}" DTS:From="Package\Sync DimBook Data" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 4" DTS:To="Package\Update LastRowVersion" />
+
+  </DTS:PrecedenceConstraints>
+
+  <DTS:DesignTimeProperties>&lt;?xml version="1.0"?&gt;
+
+&lt;!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.--&gt;
+
+&lt;!--Si edita manualmente esta sección y comete un error, puede eliminarlo. --&gt;
+
+&lt;!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.--&gt;
+
+&lt;Objects
+
+  Version="8"&gt;
+
+  &lt;!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.--&gt;
+
+  &lt;Package
+
+    design-time-name="Package"&gt;
+
+    &lt;LayoutInfo&gt;
+
+      &lt;GraphLayout
+
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml"&gt;
+
+        &lt;NodeLayout
+
+          Size="173.6,41.6"
+
+          Id="Package\Add New DimBook"
+
+          TopLeft="20.7,310.3" /&gt;
+
+        &lt;NodeLayout
+
+          Size="204,41.6"
+
+          Id="Package\Get Database Last Change"
+
+          TopLeft="5.5,5.49999999999995" /&gt;
+
+        &lt;NodeLayout
+
+          Size="202.4,41.6"
+
+          Id="Package\Get Last DimBook change"
+
+          TopLeft="6.30000000000001,107.1" /&gt;
+
+        &lt;NodeLayout
+
+          Size="177.6,41.6"
+
+          Id="Package\Initialize staging table"
+
+          TopLeft="18.7,208.7" /&gt;
+
+        &lt;NodeLayout
+
+          Size="174.4,41.6"
+
+          Id="Package\Sync DimBook Data"
+
+          TopLeft="20.3000000000001,411.9" /&gt;
+
+        &lt;NodeLayout
+
+          Size="190.4,41.6"
+
+          Id="Package\Update LastRowVersion"
+
+          TopLeft="12.3000000000001,513.5" /&gt;
+
+        &lt;EdgeLayout
+
+          Id="Package.PrecedenceConstraints[Constraint]"
+
+          TopLeft="107.5,47.1"&gt;
+
+          &lt;EdgeLayout.Curve&gt;
+
+            &lt;mssgle:Curve
+
+              StartConnector="{assembly:Null}"
+
+              EndConnector="0,59.9999999999999"
+
+              Start="0,0"
+
+              End="0,52.4999999999999"&gt;
+
+              &lt;mssgle:Curve.Segments&gt;
+
+                &lt;mssgle:SegmentCollection
+
+                  Capacity="5"&gt;
+
+                  &lt;mssgle:LineSegment
+
+                    End="0,52.4999999999999" /&gt;
+
+                &lt;/mssgle:SegmentCollection&gt;
+
+              &lt;/mssgle:Curve.Segments&gt;
+
+            &lt;/mssgle:Curve&gt;
+
+          &lt;/EdgeLayout.Curve&gt;
+
+          &lt;EdgeLayout.Labels&gt;
+
+            &lt;EdgeLabelCollection /&gt;
+
+          &lt;/EdgeLayout.Labels&gt;
+
+        &lt;/EdgeLayout&gt;
+
+        &lt;EdgeLayout
+
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+
+          TopLeft="107.5,148.7"&gt;
+
+          &lt;EdgeLayout.Curve&gt;
+
+            &lt;mssgle:Curve
+
+              StartConnector="{assembly:Null}"
+
+              EndConnector="0,59.9999999999999"
+
+              Start="0,0"
+
+              End="0,52.4999999999999"&gt;
+
+              &lt;mssgle:Curve.Segments&gt;
+
+                &lt;mssgle:SegmentCollection
+
+                  Capacity="5"&gt;
+
+                  &lt;mssgle:LineSegment
+
+                    End="0,52.4999999999999" /&gt;
+
+                &lt;/mssgle:SegmentCollection&gt;
+
+              &lt;/mssgle:Curve.Segments&gt;
+
+            &lt;/mssgle:Curve&gt;
+
+          &lt;/EdgeLayout.Curve&gt;
+
+          &lt;EdgeLayout.Labels&gt;
+
+            &lt;EdgeLabelCollection /&gt;
+
+          &lt;/EdgeLayout.Labels&gt;
+
+        &lt;/EdgeLayout&gt;
+
+        &lt;EdgeLayout
+
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+
+          TopLeft="107.5,250.3"&gt;
+
+          &lt;EdgeLayout.Curve&gt;
+
+            &lt;mssgle:Curve
+
+              StartConnector="{assembly:Null}"
+
+              EndConnector="0,59.9999999999999"
+
+              Start="0,0"
+
+              End="0,52.4999999999999"&gt;
+
+              &lt;mssgle:Curve.Segments&gt;
+
+                &lt;mssgle:SegmentCollection
+
+                  Capacity="5"&gt;
+
+                  &lt;mssgle:LineSegment
+
+                    End="0,52.4999999999999" /&gt;
+
+                &lt;/mssgle:SegmentCollection&gt;
+
+              &lt;/mssgle:Curve.Segments&gt;
+
+            &lt;/mssgle:Curve&gt;
+
+          &lt;/EdgeLayout.Curve&gt;
+
+          &lt;EdgeLayout.Labels&gt;
+
+            &lt;EdgeLabelCollection /&gt;
+
+          &lt;/EdgeLayout.Labels&gt;
+
+        &lt;/EdgeLayout&gt;
+
+        &lt;EdgeLayout
+
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+
+          TopLeft="107.5,351.9"&gt;
+
+          &lt;EdgeLayout.Curve&gt;
+
+            &lt;mssgle:Curve
+
+              StartConnector="{assembly:Null}"
+
+              EndConnector="0,59.9999999999999"
+
+              Start="0,0"
+
+              End="0,52.4999999999999"&gt;
+
+              &lt;mssgle:Curve.Segments&gt;
+
+                &lt;mssgle:SegmentCollection
+
+                  Capacity="5"&gt;
+
+                  &lt;mssgle:LineSegment
+
+                    End="0,52.4999999999999" /&gt;
+
+                &lt;/mssgle:SegmentCollection&gt;
+
+              &lt;/mssgle:Curve.Segments&gt;
+
+            &lt;/mssgle:Curve&gt;
+
+          &lt;/EdgeLayout.Curve&gt;
+
+          &lt;EdgeLayout.Labels&gt;
+
+            &lt;EdgeLabelCollection /&gt;
+
+          &lt;/EdgeLayout.Labels&gt;
+
+        &lt;/EdgeLayout&gt;
+
+        &lt;EdgeLayout
+
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+
+          TopLeft="107.5,453.5"&gt;
+
+          &lt;EdgeLayout.Curve&gt;
+
+            &lt;mssgle:Curve
+
+              StartConnector="{assembly:Null}"
+
+              EndConnector="0,59.9999999999999"
+
+              Start="0,0"
+
+              End="0,52.4999999999999"&gt;
+
+              &lt;mssgle:Curve.Segments&gt;
+
+                &lt;mssgle:SegmentCollection
+
+                  Capacity="5"&gt;
+
+                  &lt;mssgle:LineSegment
+
+                    End="0,52.4999999999999" /&gt;
+
+                &lt;/mssgle:SegmentCollection&gt;
+
+              &lt;/mssgle:Curve.Segments&gt;
+
+            &lt;/mssgle:Curve&gt;
+
+          &lt;/EdgeLayout.Curve&gt;
+
+          &lt;EdgeLayout.Labels&gt;
+
+            &lt;EdgeLabelCollection /&gt;
+
+          &lt;/EdgeLayout.Labels&gt;
+
+        &lt;/EdgeLayout&gt;
+
+      &lt;/GraphLayout&gt;
+
+    &lt;/LayoutInfo&gt;
+
+  &lt;/Package&gt;
+
+  &lt;TaskHost
+
+    design-time-name="Package\Add New DimBook"&gt;
+
+    &lt;LayoutInfo&gt;
+
+      &lt;GraphLayout
+
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph"&gt;
+
+        &lt;NodeLayout
+
+          Size="137.6,41.6"
+
+          Id="Package\Add New DimBook\Load staging"
+
+          TopLeft="239.5,208.7" /&gt;
+
+        &lt;NodeLayout
+
+          Size="112.8,41.6"
+
+          Id="Package\Add New DimBook\Lookup"
+
+          TopLeft="251.9,107.1" /&gt;
+
+        &lt;NodeLayout
+
+          Size="173.6,41.6"
+
+          Id="Package\Add New DimBook\Add New DimBook"
+
+          TopLeft="5.50000000000007,208.7" /&gt;
+
+        &lt;NodeLayout
+
+          Size="163.2,41.6"
+
+          Id="Package\Add New DimBook\Get Row Changes"
+
+          TopLeft="226.7,5.49999999999995" /&gt;
+
+        &lt;EdgeLayout
+
+          Id="Package\Add New DimBook.Paths[OLE DB Source Output]"
+
+          TopLeft="308.3,47.1"&gt;
+
+          &lt;EdgeLayout.Curve&gt;
+
+            &lt;mssgle:Curve
+
+              StartConnector="{assembly:Null}"
+
+              EndConnector="0,59.9999999999999"
+
+              Start="0,0"
+
+              End="0,52.4999999999999"&gt;
+
+              &lt;mssgle:Curve.Segments&gt;
+
+                &lt;mssgle:SegmentCollection
+
+                  Capacity="5"&gt;
+
+                  &lt;mssgle:LineSegment
+
+                    End="0,52.4999999999999" /&gt;
+
+                &lt;/mssgle:SegmentCollection&gt;
+
+              &lt;/mssgle:Curve.Segments&gt;
+
+            &lt;/mssgle:Curve&gt;
+
+          &lt;/EdgeLayout.Curve&gt;
+
+          &lt;EdgeLayout.Labels&gt;
+
+            &lt;EdgeLabelCollection /&gt;
+
+          &lt;/EdgeLayout.Labels&gt;
+
+        &lt;/EdgeLayout&gt;
+
+        &lt;EdgeLayout
+
+          Id="Package\Add New DimBook.Paths[Lookup No Match Output]"
+
+          TopLeft="290.833333333333,148.7"&gt;
+
+          &lt;EdgeLayout.Curve&gt;
+
+            &lt;mssgle:Curve
+
+              StartConnector="{assembly:Null}"
+
+              EndConnector="-198.533333333333,59.9999999999999"
+
+              Start="0,0"
+
+              End="-198.533333333333,52.4999999999999"&gt;
+
+              &lt;mssgle:Curve.Segments&gt;
+
+                &lt;mssgle:SegmentCollection
+
+                  Capacity="5"&gt;
+
+                  &lt;mssgle:LineSegment
+
+                    End="0,20.5034965034964" /&gt;
+
+                  &lt;mssgle:CubicBezierSegment
+
+                    Point1="0,20.5034965034964"
+
+                    Point2="0,24.5034965034964"
+
+                    Point3="-4,24.5034965034964" /&gt;
+
+                  &lt;mssgle:LineSegment
+
+                    End="-194.533333333333,24.5034965034964" /&gt;
+
+                  &lt;mssgle:CubicBezierSegment
+
+                    Point1="-194.533333333333,24.5034965034964"
+
+                    Point2="-198.533333333333,24.5034965034964"
+
+                    Point3="-198.533333333333,28.5034965034964" /&gt;
+
+                  &lt;mssgle:LineSegment
+
+                    End="-198.533333333333,52.4999999999999" /&gt;
+
+                &lt;/mssgle:SegmentCollection&gt;
+
+              &lt;/mssgle:Curve.Segments&gt;
+
+            &lt;/mssgle:Curve&gt;
+
+          &lt;/EdgeLayout.Curve&gt;
+
+          &lt;EdgeLayout.Labels&gt;
+
+            &lt;mssgm:EdgeLabel
+
+              BoundingBox="-155.073053385417,29.5034965034964,111.6127734375,11.609375"
+
+              RelativePosition="Any" /&gt;
+
+          &lt;/EdgeLayout.Labels&gt;
+
+        &lt;/EdgeLayout&gt;
+
+        &lt;EdgeLayout
+
+          Id="Package\Add New DimBook.Paths[Lookup Match Output]"
+
+          TopLeft="325.766666666667,148.7"&gt;
+
+          &lt;EdgeLayout.Curve&gt;
+
+            &lt;mssgle:Curve
+
+              StartConnector="{assembly:Null}"
+
+              EndConnector="-17.4666666666666,59.9999999999999"
+
+              Start="0,0"
+
+              End="-17.4666666666666,52.4999999999999"&gt;
+
+              &lt;mssgle:Curve.Segments&gt;
+
+                &lt;mssgle:SegmentCollection
+
+                  Capacity="5"&gt;
+
+                  &lt;mssgle:LineSegment
+
+                    End="0,20.5034965034965" /&gt;
+
+                  &lt;mssgle:CubicBezierSegment
+
+                    Point1="0,20.5034965034965"
+
+                    Point2="0,24.5034965034965"
+
+                    Point3="-4,24.5034965034965" /&gt;
+
+                  &lt;mssgle:LineSegment
+
+                    End="-13.4666666666666,24.5034965034965" /&gt;
+
+                  &lt;mssgle:CubicBezierSegment
+
+                    Point1="-13.4666666666666,24.5034965034965"
+
+                    Point2="-17.4666666666666,24.5034965034965"
+
+                    Point3="-17.4666666666666,28.5034965034965" /&gt;
+
+                  &lt;mssgle:LineSegment
+
+                    End="-17.4666666666666,52.4999999999999" /&gt;
+
+                &lt;/mssgle:SegmentCollection&gt;
+
+              &lt;/mssgle:Curve.Segments&gt;
+
+            &lt;/mssgle:Curve&gt;
+
+          &lt;/EdgeLayout.Curve&gt;
+
+          &lt;EdgeLayout.Labels&gt;
+
+            &lt;mssgm:EdgeLabel
+
+              BoundingBox="-56.9247200520833,29.5034965034965,96.3827734375,11.609375"
+
+              RelativePosition="Any" /&gt;
+
+          &lt;/EdgeLayout.Labels&gt;
+
+        &lt;/EdgeLayout&gt;
+
+      &lt;/GraphLayout&gt;
+
+    &lt;/LayoutInfo&gt;
+
+  &lt;/TaskHost&gt;
+
+&lt;/Objects&gt;</DTS:DesignTimeProperties>
+
+</DTS:Executable>
