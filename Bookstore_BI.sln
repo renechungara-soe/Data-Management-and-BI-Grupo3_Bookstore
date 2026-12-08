@@ -1,0 +1,24 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "Bookstore_DB", "Bookstore_DB\Bookstore_DB.sqlproj", "{b09a3bc2-ddff-4d4b-aff3-ece40c989064}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "Bookstore_DW", "Bookstore_DW\Bookstore_DW.sqlproj", "{e34f6a85-7dfc-58f6-9488-b8d3f8553eb6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{b09a3bc2-ddff-4d4b-aff3-ece40c989064}.Debug|Any CPU.ActiveCfg = Debug|AnyCPU
+		{b09a3bc2-ddff-4d4b-aff3-ece40c989064}.Debug|Any CPU.Build.0 = Debug|AnyCPU
+		{b09a3bc2-ddff-4d4b-aff3-ece40c989064}.Release|Any CPU.ActiveCfg = Release|AnyCPU
+		{b09a3bc2-ddff-4d4b-aff3-ece40c989064}.Release|Any CPU.Build.0 = Release|AnyCPU
+		{e34f6a85-7dfc-58f6-9488-b8d3f8553eb6}.Debug|Any CPU.ActiveCfg = Debug|AnyCPU
+		{e34f6a85-7dfc-58f6-9488-b8d3f8553eb6}.Debug|Any CPU.Build.0 = Debug|AnyCPU
+		{e34f6a85-7dfc-58f6-9488-b8d3f8553eb6}.Release|Any CPU.ActiveCfg = Release|AnyCPU
+		{e34f6a85-7dfc-58f6-9488-b8d3f8553eb6}.Release|Any CPU.Build.0 = Release|AnyCPU
+	EndGlobalSection
+EndGlobal

@@ -9,7 +9,7 @@
 
       <DTS:ObjectData>
 
-        <DTS:ConnectionManager DTS:ConnectRetryCount="1" DTS:ConnectRetryInterval="5" DTS:ConnectionString="Data Source=.\SERVER1;Initial Catalog=Bookstore_DW;Provider=MSOLEDBSQL;Integrated Security=SSPI;Trust Server Certificate=True;" />
+        <DTS:ConnectionManager DTS:ConnectRetryCount="1" DTS:ConnectRetryInterval="5" DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Bookstore_DW;Provider=MSOLEDBSQL;Integrated Security=SSPI;Trust Server Certificate=True;" />
 
       </DTS:ObjectData>
 
@@ -19,7 +19,7 @@
 
       <DTS:ObjectData>
 
-        <DTS:ConnectionManager DTS:ConnectRetryCount="1" DTS:ConnectRetryInterval="5" DTS:ConnectionString="Data Source=.\SERVER1;Initial Catalog=Bookstore;Provider=MSOLEDBSQL;Integrated Security=SSPI;Trust Server Certificate=True;" />
+        <DTS:ConnectionManager DTS:ConnectRetryCount="1" DTS:ConnectRetryInterval="5" DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Bookstore;Provider=MSOLEDBSQL;Integrated Security=SSPI;Trust Server Certificate=True;" />
 
       </DTS:ObjectData>
 
