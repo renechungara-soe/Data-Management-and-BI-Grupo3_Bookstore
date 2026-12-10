@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="Bookstore_DB/Bookstore_DB.sqlproj">
+  <Project Path="Bookstore_DB/Bookstore_DB.sqlproj" Id="b09a3bc2-ddff-4d4b-aff3-ece40c989064">
     <Build />
     <Deploy />
   </Project>

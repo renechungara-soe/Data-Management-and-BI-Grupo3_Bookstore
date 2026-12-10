@@ -1,14 +1,30 @@
 <Solution>
-  <Project Path="Bookstore_ETL/Bookstore_ETL.dtproj" Type="c9674dcb-5085-4a16-b785-4c70dd1589bd">
-    <BuildType Project="Development" />
-    <Platform Project="?" />
-  </Project>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Development" />
+    <BuildType Name="Release" />
+    <Platform Name="Any CPU" />
+    <Platform Name="x86" />
+  </Configurations>
   <Project Path="Bookstore_DB/Bookstore_DB.sqlproj" Id="b09a3bc2-ddff-4d4b-aff3-ece40c989064">
+    <BuildType Solution="Development|*" Project="Release" />
+    <Platform Project="AnyCPU" />
     <Build />
     <Deploy />
   </Project>
   <Project Path="Bookstore_DW/Bookstore_DW.sqlproj" Id="e34f6a85-7dfc-58f6-9488-b8d3f8553eb6">
+    <BuildType Solution="Development|*" Project="Release" />
+    <Platform Project="AnyCPU" />
     <Build />
+    <Deploy />
+  </Project>
+  <Project Path="Bookstore_ETL/Bookstore_ETL.dtproj" Type="c9674dcb-5085-4a16-b785-4c70dd1589bd">
+    <BuildType Project="Development" />
+    <Platform Project="?" />
+  </Project>
+  <Project Path="Bookstore_OLAP/Bookstore_OLAP.smproj" Type="6870e480-7721-4708-bfb8-9ae898aa21b3" Id="8ce414bb-95b2-4c99-9e03-51ba72086e22">
+    <BuildType Project="Development" />
+    <Platform Project="x86" />
     <Deploy />
   </Project>
 </Solution>

@@ -1,0 +1,423 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1700,
+  "model": {
+    "culture": "es-ES",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/localhost;Bookstore_DW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "localhost",
+            "database": "Bookstore_DW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "Windows",
+          "Username": "URBA-RECHUNGARA\\rechungara",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "FactOrderLine",
+        "columns": [
+          {
+            "name": "OrderLineSK",
+            "dataType": "int64",
+            "sourceColumn": "OrderLineSK"
+          },
+          {
+            "name": "SourceLineID",
+            "dataType": "int64",
+            "sourceColumn": "SourceLineID"
+          },
+          {
+            "name": "SourceOrderID",
+            "dataType": "int64",
+            "sourceColumn": "SourceOrderID"
+          },
+          {
+            "name": "OrderDateKey",
+            "dataType": "int64",
+            "sourceColumn": "OrderDateKey"
+          },
+          {
+            "name": "BookSK",
+            "dataType": "int64",
+            "sourceColumn": "BookSK"
+          },
+          {
+            "name": "CustomerSK",
+            "dataType": "int64",
+            "sourceColumn": "CustomerSK"
+          },
+          {
+            "name": "AddressSK",
+            "dataType": "int64",
+            "sourceColumn": "AddressSK"
+          },
+          {
+            "name": "ShippingMethodSK",
+            "dataType": "int64",
+            "sourceColumn": "ShippingMethodSK"
+          },
+          {
+            "name": "LineAmount",
+            "dataType": "double",
+            "sourceColumn": "LineAmount"
+          },
+          {
+            "name": "LineCount",
+            "dataType": "int64",
+            "sourceColumn": "LineCount"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;Bookstore_DW\",",
+                "    dbo_FactOrderLine = Source{[Schema=\"dbo\",Item=\"FactOrderLine\"]}[Data]",
+                "in",
+                "    dbo_FactOrderLine"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ventas totales",
+            "expression": " SUM('FactOrderLine'[LineAmount])"
+          },
+          {
+            "name": "Líneas de pedido",
+            "expression": " SUM('FactOrderLine'[LineCount])"
+          },
+          {
+            "name": "Pedidos distintos",
+            "expression": " DISTINCTCOUNT('FactOrderLine'[SourceOrderID])"
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey"
+          },
+          {
+            "name": "FullDate",
+            "dataType": "dateTime",
+            "sourceColumn": "FullDate"
+          },
+          {
+            "name": "CalendarYear",
+            "dataType": "int64",
+            "sourceColumn": "CalendarYear"
+          },
+          {
+            "name": "CalendarQuarter",
+            "dataType": "int64",
+            "sourceColumn": "CalendarQuarter"
+          },
+          {
+            "name": "MonthNumber",
+            "dataType": "int64",
+            "sourceColumn": "MonthNumber"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName"
+          },
+          {
+            "name": "DayOfMonth",
+            "dataType": "int64",
+            "sourceColumn": "DayOfMonth"
+          },
+          {
+            "name": "DayName",
+            "dataType": "string",
+            "sourceColumn": "DayName"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;Bookstore_DW\",",
+                "    dbo_DimDate = Source{[Schema=\"dbo\",Item=\"DimDate\"]}[Data]",
+                "in",
+                "    dbo_DimDate"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimBook",
+        "columns": [
+          {
+            "name": "BookSK",
+            "dataType": "int64",
+            "sourceColumn": "BookSK"
+          },
+          {
+            "name": "BookID",
+            "dataType": "int64",
+            "sourceColumn": "BookID"
+          },
+          {
+            "name": "Title",
+            "dataType": "string",
+            "sourceColumn": "Title"
+          },
+          {
+            "name": "ISBN13",
+            "dataType": "string",
+            "sourceColumn": "ISBN13"
+          },
+          {
+            "name": "LanguageCode",
+            "dataType": "string",
+            "sourceColumn": "LanguageCode"
+          },
+          {
+            "name": "LanguageName",
+            "dataType": "string",
+            "sourceColumn": "LanguageName"
+          },
+          {
+            "name": "NumberOfPages",
+            "dataType": "int64",
+            "sourceColumn": "NumberOfPages"
+          },
+          {
+            "name": "PublicationDate",
+            "dataType": "dateTime",
+            "sourceColumn": "PublicationDate"
+          },
+          {
+            "name": "PublisherName",
+            "dataType": "string",
+            "sourceColumn": "PublisherName"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;Bookstore_DW\",",
+                "    dbo_DimBook = Source{[Schema=\"dbo\",Item=\"DimBook\"]}[Data]",
+                "in",
+                "    dbo_DimBook"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimCustomer",
+        "columns": [
+          {
+            "name": "CustomerSK",
+            "dataType": "int64",
+            "sourceColumn": "CustomerSK"
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "int64",
+            "sourceColumn": "CustomerID"
+          },
+          {
+            "name": "FirstName",
+            "dataType": "string",
+            "sourceColumn": "FirstName"
+          },
+          {
+            "name": "LastName",
+            "dataType": "string",
+            "sourceColumn": "LastName"
+          },
+          {
+            "name": "Email",
+            "dataType": "string",
+            "sourceColumn": "Email"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;Bookstore_DW\",",
+                "    dbo_DimCustomer = Source{[Schema=\"dbo\",Item=\"DimCustomer\"]}[Data]",
+                "in",
+                "    dbo_DimCustomer"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimAddress",
+        "columns": [
+          {
+            "name": "AddressSK",
+            "dataType": "int64",
+            "sourceColumn": "AddressSK"
+          },
+          {
+            "name": "AddressID",
+            "dataType": "int64",
+            "sourceColumn": "AddressID"
+          },
+          {
+            "name": "StreetNumber",
+            "dataType": "string",
+            "sourceColumn": "StreetNumber"
+          },
+          {
+            "name": "StreetName",
+            "dataType": "string",
+            "sourceColumn": "StreetName"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City"
+          },
+          {
+            "name": "CountryName",
+            "dataType": "string",
+            "sourceColumn": "CountryName"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;Bookstore_DW\",",
+                "    dbo_DimAddress = Source{[Schema=\"dbo\",Item=\"DimAddress\"]}[Data]",
+                "in",
+                "    dbo_DimAddress"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimShippingMethod",
+        "columns": [
+          {
+            "name": "ShippingMethodSK",
+            "dataType": "int64",
+            "sourceColumn": "ShippingMethodSK"
+          },
+          {
+            "name": "MethodID",
+            "dataType": "int64",
+            "sourceColumn": "MethodID"
+          },
+          {
+            "name": "MethodName",
+            "dataType": "string",
+            "sourceColumn": "MethodName"
+          },
+          {
+            "name": "CurrentCost",
+            "dataType": "double",
+            "sourceColumn": "CurrentCost"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;Bookstore_DW\",",
+                "    dbo_DimShippingMethod = Source{[Schema=\"dbo\",Item=\"DimShippingMethod\"]}[Data]",
+                "in",
+                "    dbo_DimShippingMethod"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "c329b3fb-bae7-4d5c-ade0-4218fe2ef602",
+        "fromTable": "FactOrderLine",
+        "fromColumn": "AddressSK",
+        "toTable": "DimAddress",
+        "toColumn": "AddressSK"
+      },
+      {
+        "name": "7238da8a-6153-4fa0-bc0f-510be0bd2325",
+        "fromTable": "FactOrderLine",
+        "fromColumn": "BookSK",
+        "toTable": "DimBook",
+        "toColumn": "BookSK"
+      },
+      {
+        "name": "0edbbc37-d18c-4156-886c-0df5b6e7d799",
+        "fromTable": "FactOrderLine",
+        "fromColumn": "CustomerSK",
+        "toTable": "DimCustomer",
+        "toColumn": "CustomerSK"
+      },
+      {
+        "name": "09d0d7bd-be6a-4609-9585-eefbe62ce007",
+        "fromTable": "FactOrderLine",
+        "fromColumn": "OrderDateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey"
+      },
+      {
+        "name": "c28f4e16-cb0d-456e-928e-9a7ff19cf9a8",
+        "fromTable": "FactOrderLine",
+        "fromColumn": "ShippingMethodSK",
+        "toTable": "DimShippingMethod",
+        "toColumn": "ShippingMethodSK"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "800"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

@@ -1,1026 +1,988 @@
-<?xml version='1.0' encoding='utf-8'?>
-<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" DTS:refId="Package" DTS:CreationDate="12/3/2026 11:55:21 AM" DTS:CreationName="Microsoft.Package" DTS:CreatorComputerName="MICHEL" DTS:CreatorName="MICHEL\HP" DTS:DTSID="{DD7573FA-BF73-4026-A9E3-A4C755BE3B20}" DTS:ExecutableType="Microsoft.Package" DTS:LastModifiedProductVersion="17.0.1016.0" DTS:LocaleID="3082" DTS:ObjectName="DimShippingMethod" DTS:PackageType="5" DTS:VersionBuild="1" DTS:VersionGUID="{2909FED6-139B-4769-B4C0-30A9ADD05FB4}">
-
-  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
-
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/3/2026 11:55:21 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MICHEL"
+  DTS:CreatorName="MICHEL\HP"
+  DTS:DTSID="{DD7573FA-BF73-4026-A9E3-A4C755BE3B20}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="3082"
+  DTS:ObjectName="DimShippingMethod"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{7C301597-4359-44F6-BD76-10281A526DC3}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
-
-    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[Destino.Bookstore_DW]" DTS:CreationName="OLEDB" DTS:DTSID="{F1B6A4E5-53D5-4B28-9951-220D1BF6A1C0}" DTS:ObjectName="Destino.Bookstore_DW">
-
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Destino.Bookstore_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F1B6A4E5-53D5-4B28-9951-220D1BF6A1C0}"
+      DTS:ObjectName="Destino.Bookstore_DW">
       <DTS:ObjectData>
-
-        <DTS:ConnectionManager DTS:ConnectRetryCount="1" DTS:ConnectRetryInterval="5" DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Bookstore_DW;Provider=MSOLEDBSQL;Integrated Security=SSPI;Trust Server Certificate=True;" />
-
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=Bookstore_DW;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=SSIS-DimShippingMethod-{F1B6A4E5-53D5-4B28-9951-220D1BF6A1C0}Destino.Bookstore_DW;" />
       </DTS:ObjectData>
-
     </DTS:ConnectionManager>
-
-    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[Origen.Bookstore]" DTS:CreationName="OLEDB" DTS:DTSID="{383C25CC-9859-46E9-86F7-E0A4F6F0EC44}" DTS:ObjectName="Origen.Bookstore">
-
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Origen.Bookstore]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{383C25CC-9859-46E9-86F7-E0A4F6F0EC44}"
+      DTS:ObjectName="Origen.Bookstore">
       <DTS:ObjectData>
-
-        <DTS:ConnectionManager DTS:ConnectRetryCount="1" DTS:ConnectRetryInterval="5" DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Bookstore;Provider=MSOLEDBSQL;Integrated Security=SSPI;Trust Server Certificate=True;" />
-
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=Bookstore;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=SSIS-DimShippingMethod-{383C25CC-9859-46E9-86F7-E0A4F6F0EC44}Origen.Bookstore;" />
       </DTS:ObjectData>
-
     </DTS:ConnectionManager>
-
   </DTS:ConnectionManagers>
-
   <DTS:Variables>
-
-    <DTS:Variable DTS:CreationName="" DTS:DTSID="{2E907A32-123E-49F9-81B2-D803BE43EB84}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="DBTSValue">
-
-      <DTS:VariableValue DTS:DataType="20">0</DTS:VariableValue>
-
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2E907A32-123E-49F9-81B2-D803BE43EB84}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="DBTSValue">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
     </DTS:Variable>
-
-    <DTS:Variable DTS:CreationName="" DTS:DTSID="{45F270EC-052C-497A-A228-BFB15D696B69}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="LastRowValue">
-
-      <DTS:VariableValue DTS:DataType="20">0</DTS:VariableValue>
-
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{45F270EC-052C-497A-A228-BFB15D696B69}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LastRowValue">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
     </DTS:Variable>
-
   </DTS:Variables>
-
   <DTS:Executables>
-
-    <DTS:Executable DTS:refId="Package\Add New DimShippingMethod" DTS:CreationName="Microsoft.Pipeline" DTS:Description="Data Flow Task" DTS:DTSID="{30CC55C6-7850-4ED9-BBC7-6F946B4CF55A}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="Add New DimShippingMethod" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-
+    <DTS:Executable
+      DTS:refId="Package\Add New DimShippingMethod"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{30CC55C6-7850-4ED9-BBC7-6F946B4CF55A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Add New DimShippingMethod"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
       <DTS:Variables />
-
       <DTS:ObjectData>
-
-        <pipeline version="1">
-
+        <pipeline
+          version="1">
           <components>
-
-            <component refId="Package\Add New DimShippingMethod\Add New DimShippingMethod" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination" name="Add New DimShippingMethod" usesDispositions="true" version="4">
-
+            <component
+              refId="Package\Add New DimShippingMethod\Add New DimShippingMethod"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Add New DimShippingMethod"
+              usesDispositions="true"
+              version="4">
               <properties>
-
-                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
-
-                <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[DimShippingMethod]</property>
-
-                <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable" />
-
-                <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor" />
-
-                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
-
-                <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
-
-                <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
-
-                <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on." name="FastLoadKeepIdentity">false</property>
-
-                <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on." name="FastLoadKeepNulls">false</property>
-
-                <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
-
-                <property dataType="System.Int32" description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on." name="FastLoadMaxInsertCommitSize">2147483647</property>
-
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimShippingMethod]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
               </properties>
-
               <connections>
-
-                <connection refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Destino.Bookstore_DW]" connectionManagerRefId="Package.ConnectionManagers[Destino.Bookstore_DW]" description="The OLE DB runtime connection used to access the database." name="OleDbConnection" />
-
+                <connection
+                  refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Destino.Bookstore_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[Destino.Bookstore_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
               </connections>
-
               <inputs>
-
-                <input refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
-
-                  <inputColumns><inputColumn refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].Columns[MethodID]" cachedDataType="i4" cachedName="MethodID" externalMetadataColumnId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[MethodID]" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodID]" />
-
-                    <inputColumn refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].Columns[MethodName]" cachedDataType="str" cachedName="MethodName" externalMetadataColumnId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[MethodName]" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodName]" cachedLength="100" cachedCodepage="1252" />
-
-                    <inputColumn refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].Columns[CurrentCost]" cachedDataType="numeric" cachedName="CurrentCost" externalMetadataColumnId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[CurrentCost]" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[CurrentCost]" cachedPrecision="6" cachedScale="2" />
-
-                    </inputColumns><externalMetadataColumns><externalMetadataColumn refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[ShippingMethodSK]" dataType="i4" name="ShippingMethodSK" />
-
-                    <externalMetadataColumn refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[MethodID]" dataType="i4" name="MethodID" />
-
-                    <externalMetadataColumn refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[MethodName]" dataType="str" name="MethodName" length="100" codePage="1252" />
-
-                    <externalMetadataColumn refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[CurrentCost]" dataType="numeric" name="CurrentCost" precision="6" scale="2" />
-
-                    </externalMetadataColumns></input>
-
-              </inputs>
-
-              <outputs>
-
-                <output refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input]">
-
-                  <outputColumns>
-
-                    <outputColumn refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
-
-                    <outputColumn refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
-
-                  </outputColumns>
-
-                  <externalMetadataColumns />
-
-                </output>
-
-              </outputs>
-
-            </component>
-
-            <component refId="Package\Add New DimShippingMethod\Get Row Changes" componentClassID="Microsoft.OLEDBSource" contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7" description="OLE DB Source" name="Get Row Changes" usesDispositions="true" version="7">
-
-              <properties>
-
-                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
-
-                <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset" />
-
-                <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable" />
-
-                <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT sm.method_id AS MethodID,sm.method_name AS MethodName,sm.cost AS CurrentCost FROM dbo.shipping_method sm CROSS APPLY (SELECT MAX(v.rv) AS maxrv FROM (VALUES (CONVERT(bigint,sm.rowversion))) v(rv)) change WHERE change.maxrv &gt; ? AND change.maxrv &lt;= ?</property>
-
-                <property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable" />
-
-                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
-
-                <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
-
-                <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
-
-                <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping">"@startRow:Input",{45F270EC-052C-497A-A228-BFB15D696B69};"@endRow:Input",{2E907A32-123E-49F9-81B2-D803BE43EB84};</property>
-
-              </properties>
-
-              <connections>
-
-                <connection refId="Package\Add New DimShippingMethod\Get Row Changes.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Origen.Bookstore]" connectionManagerRefId="Package.ConnectionManagers[Origen.Bookstore]" description="The OLE DB runtime connection used to access the database." name="OleDbConnection" />
-
-              </connections>
-
-              <outputs>
-
-                <output refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output]" name="OLE DB Source Output">
-
-                  <outputColumns><outputColumn refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodID]" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[MethodID]" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodID]" name="MethodID" truncationRowDisposition="FailComponent" />
-
-                    <outputColumn refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodName]" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[MethodName]" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodName]" name="MethodName" truncationRowDisposition="FailComponent" length="100" codePage="1252" />
-
-                    <outputColumn refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[CurrentCost]" dataType="numeric" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[CurrentCost]" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[CurrentCost]" name="CurrentCost" truncationRowDisposition="FailComponent" precision="6" scale="2" />
-
-                    </outputColumns><externalMetadataColumns><externalMetadataColumn refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[MethodID]" dataType="i4" name="MethodID" />
-
-                    <externalMetadataColumn refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[MethodName]" dataType="str" name="MethodName" length="100" codePage="1252" />
-
-                    <externalMetadataColumn refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[CurrentCost]" dataType="numeric" name="CurrentCost" precision="6" scale="2" />
-
-                    </externalMetadataColumns></output>
-
-                <output refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output]" isErrorOut="true" name="OLE DB Source Error Output">
-
-                  <outputColumns><outputColumn refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[MethodID]" dataType="i4" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[MethodID]" name="MethodID" />
-
-                    <outputColumn refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[MethodName]" dataType="str" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[MethodName]" name="MethodName" length="100" codePage="1252" />
-
-                    <outputColumn refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[CurrentCost]" dataType="numeric" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[CurrentCost]" name="CurrentCost" precision="6" scale="2" />
-
-                    <outputColumn refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
-
-                    <outputColumn refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
-
-                  </outputColumns><externalMetadataColumns />
-
-                </output>
-
-              </outputs>
-
-            </component>
-
-            <component refId="Package\Add New DimShippingMethod\Load staging" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination" name="Load staging" usesDispositions="true" version="4">
-
-              <properties>
-
-                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
-
-                <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[StageDimShippingMethod]</property>
-
-                <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable" />
-
-                <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor" />
-
-                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
-
-                <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
-
-                <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
-
-                <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on." name="FastLoadKeepIdentity">false</property>
-
-                <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on." name="FastLoadKeepNulls">false</property>
-
-                <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
-
-                <property dataType="System.Int32" description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on." name="FastLoadMaxInsertCommitSize">2147483647</property>
-
-              </properties>
-
-              <connections>
-
-                <connection refId="Package\Add New DimShippingMethod\Load staging.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Destino.Bookstore_DW]" connectionManagerRefId="Package.ConnectionManagers[Destino.Bookstore_DW]" description="The OLE DB runtime connection used to access the database." name="OleDbConnection" />
-
-              </connections>
-
-              <inputs>
-
-                <input refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
-
-                  <inputColumns><inputColumn refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].Columns[ExistingKey]" cachedDataType="i4" cachedName="ExistingKey" externalMetadataColumnId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[ShippingMethodSK]" lineageId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Match Output].Columns[ExistingKey]" />
-
-                    <inputColumn refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].Columns[MethodName]" cachedDataType="str" cachedName="MethodName" externalMetadataColumnId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[MethodName]" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodName]" cachedLength="100" cachedCodepage="1252" />
-
-                    <inputColumn refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].Columns[CurrentCost]" cachedDataType="numeric" cachedName="CurrentCost" externalMetadataColumnId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[CurrentCost]" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[CurrentCost]" cachedPrecision="6" cachedScale="2" />
-
-                    </inputColumns><externalMetadataColumns><externalMetadataColumn refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[ShippingMethodSK]" dataType="i4" name="ShippingMethodSK" />
-
-                    <externalMetadataColumn refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[MethodName]" dataType="str" name="MethodName" length="100" codePage="1252" />
-
-                    <externalMetadataColumn refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[CurrentCost]" dataType="numeric" name="CurrentCost" precision="6" scale="2" />
-
-                    </externalMetadataColumns></input>
-
-              </inputs>
-
-              <outputs>
-
-                <output refId="Package\Add New DimShippingMethod\Load staging.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input]">
-
-                  <outputColumns>
-
-                    <outputColumn refId="Package\Add New DimShippingMethod\Load staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Add New DimShippingMethod\Load staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
-
-                    <outputColumn refId="Package\Add New DimShippingMethod\Load staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Add New DimShippingMethod\Load staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
-
-                  </outputColumns>
-
-                  <externalMetadataColumns />
-
-                </output>
-
-              </outputs>
-
-            </component>
-
-            <component refId="Package\Add New DimShippingMethod\Lookup" componentClassID="Microsoft.Lookup" contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6" description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory." name="Lookup" usesDispositions="true" version="6">
-
-              <properties>
-
-                <property dataType="System.String" description="Specifies the SQL statement that generates the lookup table." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT MethodID AS NaturalKey,ShippingMethodSK AS ExistingKey FROM dbo.DimShippingMethod</property>
-
-                <property dataType="System.String" description="Specifies a SQL statement that uses parameters to generate the lookup table." expressionType="Notify" name="SqlCommandParam" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT * FROM (SELECT MethodID AS NaturalKey,ShippingMethodSK AS ExistingKey FROM dbo.DimShippingMethod) refTable WHERE refTable.NaturalKey = ?</property>
-
-                <property dataType="System.Int32" description="Specifies the type of connection used to access the reference dataset." name="ConnectionType" typeConverter="LookupConnectionType">0</property>
-
-                <property dataType="System.Int32" description="Specifies the cache type of the lookup table." name="CacheType" typeConverter="CacheType">0</property>
-
-                <property dataType="System.Int32" description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set." name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">1</property>
-
-                <property dataType="System.Int32" description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset." name="NoMatchCachePercentage">0</property>
-
-                <property dataType="System.Int32" description="Maximum Memory Usage for Reference Cache on a 32 bit platform." name="MaxMemoryUsage">25</property>
-
-                <property dataType="System.Int64" description="Maximum Memory Usage for Reference Cache on a 64 bit platform." name="MaxMemoryUsage64">25</property>
-
-                <property dataType="System.String" description="Indicates whether to reference metadata in an XML format." name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="NaturalKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ExistingKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
-
-                <property containsID="true" dataType="System.String" description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons." name="ParameterMap">#{Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodID]};</property>
-
-                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
-
-                <property dataType="System.Boolean" description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used." name="TreatDuplicateKeysAsError">false</property>
-
-              </properties>
-
-              <connections>
-
-                <connection refId="Package\Add New DimShippingMethod\Lookup.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Destino.Bookstore_DW]" connectionManagerRefId="Package.ConnectionManagers[Destino.Bookstore_DW]" description="Connection manager used to access lookup data." name="OleDbConnection" />
-
-              </connections>
-
-              <inputs>
-
-                <input refId="Package\Add New DimShippingMethod\Lookup.Inputs[Lookup Input]" name="Lookup Input">
-
+                <input
+                  refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
                   <inputColumns>
-
-                    <inputColumn refId="Package\Add New DimShippingMethod\Lookup.Inputs[Lookup Input].Columns[MethodID]" cachedDataType="i4" cachedName="MethodID" lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodID]">
-
-                      <properties>
-
-                        <property dataType="System.String" description="Specifies the column in the reference table that a column joins." name="JoinToReferenceColumn">NaturalKey</property>
-
-                        <property dataType="System.Null" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn" />
-
-                      </properties>
-
-                    </inputColumn>
-
+                    <inputColumn
+                      refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].Columns[MethodID]"
+                      cachedDataType="i4"
+                      cachedName="MethodID"
+                      externalMetadataColumnId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[MethodID]"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodID]" />
+                    <inputColumn
+                      refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].Columns[MethodName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="MethodName"
+                      externalMetadataColumnId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[MethodName]"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodName]" />
+                    <inputColumn
+                      refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].Columns[CurrentCost]"
+                      cachedDataType="numeric"
+                      cachedName="CurrentCost"
+                      cachedPrecision="6"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[CurrentCost]"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[CurrentCost]" />
                   </inputColumns>
-
-                  <externalMetadataColumns />
-
+                  <externalMetadataColumns>
+                    <externalMetadataColumn
+                      refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[ShippingMethodSK]"
+                      dataType="i4"
+                      name="ShippingMethodSK" />
+                    <externalMetadataColumn
+                      refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[MethodID]"
+                      dataType="i4"
+                      name="MethodID" />
+                    <externalMetadataColumn
+                      refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[MethodName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="MethodName" />
+                    <externalMetadataColumn
+                      refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input].ExternalColumns[CurrentCost]"
+                      dataType="numeric"
+                      name="CurrentCost"
+                      precision="6"
+                      scale="2" />
+                  </externalMetadataColumns>
                 </input>
-
               </inputs>
-
               <outputs>
-
-                <output refId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\Add New DimShippingMethod\Lookup.Inputs[Lookup Input]">
-
+                <output
+                  refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input]">
                   <outputColumns>
-
-                    <outputColumn refId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Match Output].Columns[ExistingKey]" dataType="i4" errorOrTruncationOperation="Copy Column" lineageId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Match Output].Columns[ExistingKey]" name="ExistingKey" truncationRowDisposition="FailComponent">
-
-                      <properties>
-
-                        <property dataType="System.String" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn">ExistingKey</property>
-
-                      </properties>
-
-                    </outputColumn>
-
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
                   </outputColumns>
-
                   <externalMetadataColumns />
-
                 </output>
-
-                <output refId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup No Match Output]" description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\Add New DimShippingMethod\Lookup.Inputs[Lookup Input]">
-
-                  <externalMetadataColumns />
-
-                </output>
-
-                <output refId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\Add New DimShippingMethod\Lookup.Inputs[Lookup Input]">
-
-                  <outputColumns>
-
-                    <outputColumn refId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
-
-                    <outputColumn refId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
-
-                  </outputColumns>
-
-                  <externalMetadataColumns />
-
-                </output>
-
               </outputs>
-
             </component>
-
+            <component
+              refId="Package\Add New DimShippingMethod\Get Row Changes"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Get Row Changes"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT sm.method_id AS MethodID,sm.method_name AS MethodName,sm.cost AS CurrentCost FROM dbo.shipping_method sm CROSS APPLY (SELECT MAX(v.rv) AS maxrv FROM (VALUES (CONVERT(bigint,sm.rowversion))) v(rv)) change WHERE change.maxrv &gt; ? AND change.maxrv &lt;= ?</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"@startRow:Input",{45F270EC-052C-497A-A228-BFB15D696B69};"@endRow:Input",{2E907A32-123E-49F9-81B2-D803BE43EB84};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Add New DimShippingMethod\Get Row Changes.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Origen.Bookstore]"
+                  connectionManagerRefId="Package.ConnectionManagers[Origen.Bookstore]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[MethodID]"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodID]"
+                      name="MethodID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[MethodName]"
+                      length="100"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodName]"
+                      name="MethodName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[CurrentCost]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[CurrentCost]"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[CurrentCost]"
+                      name="CurrentCost"
+                      precision="6"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns>
+                    <externalMetadataColumn
+                      refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[MethodID]"
+                      dataType="i4"
+                      name="MethodID" />
+                    <externalMetadataColumn
+                      refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[MethodName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="MethodName" />
+                    <externalMetadataColumn
+                      refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].ExternalColumns[CurrentCost]"
+                      dataType="numeric"
+                      name="CurrentCost"
+                      precision="6"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[MethodID]"
+                      dataType="i4"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[MethodID]"
+                      name="MethodID" />
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[MethodName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[MethodName]"
+                      name="MethodName" />
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[CurrentCost]"
+                      dataType="numeric"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[CurrentCost]"
+                      name="CurrentCost"
+                      precision="6"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Add New DimShippingMethod\Load staging"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Load staging"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[StageDimShippingMethod]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Add New DimShippingMethod\Load staging.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Destino.Bookstore_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[Destino.Bookstore_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].Columns[ExistingKey]"
+                      cachedDataType="i4"
+                      cachedName="ExistingKey"
+                      externalMetadataColumnId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[ShippingMethodSK]"
+                      lineageId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Match Output].Columns[ExistingKey]" />
+                    <inputColumn
+                      refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].Columns[MethodName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="MethodName"
+                      externalMetadataColumnId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[MethodName]"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodName]" />
+                    <inputColumn
+                      refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].Columns[CurrentCost]"
+                      cachedDataType="numeric"
+                      cachedName="CurrentCost"
+                      cachedPrecision="6"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[CurrentCost]"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[CurrentCost]" />
+                  </inputColumns>
+                  <externalMetadataColumns>
+                    <externalMetadataColumn
+                      refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[ShippingMethodSK]"
+                      dataType="i4"
+                      name="ShippingMethodSK" />
+                    <externalMetadataColumn
+                      refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[MethodName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="MethodName" />
+                    <externalMetadataColumn
+                      refId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input].ExternalColumns[CurrentCost]"
+                      dataType="numeric"
+                      name="CurrentCost"
+                      precision="6"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Add New DimShippingMethod\Load staging.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Load staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Add New DimShippingMethod\Load staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Load staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Add New DimShippingMethod\Load staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Add New DimShippingMethod\Lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT MethodID AS NaturalKey,ShippingMethodSK AS ExistingKey FROM dbo.DimShippingMethod</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT * FROM (SELECT MethodID AS NaturalKey,ShippingMethodSK AS ExistingKey FROM dbo.DimShippingMethod) refTable WHERE refTable.NaturalKey = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="NaturalKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ExistingKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodID]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Add New DimShippingMethod\Lookup.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Destino.Bookstore_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[Destino.Bookstore_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Add New DimShippingMethod\Lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Add New DimShippingMethod\Lookup.Inputs[Lookup Input].Columns[MethodID]"
+                      cachedDataType="i4"
+                      cachedName="MethodID"
+                      lineageId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output].Columns[MethodID]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">NaturalKey</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Add New DimShippingMethod\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Match Output].Columns[ExistingKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Match Output].Columns[ExistingKey]"
+                      name="ExistingKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ExistingKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Add New DimShippingMethod\Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Add New DimShippingMethod\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
           </components>
-
           <paths>
-
-            <path refId="Package\Add New DimShippingMethod.Paths[Lookup Match Output]" endId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input]" name="Lookup Match Output" startId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Match Output]" />
-
-            <path refId="Package\Add New DimShippingMethod.Paths[Lookup No Match Output]" endId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input]" name="Lookup No Match Output" startId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup No Match Output]" />
-
-            <path refId="Package\Add New DimShippingMethod.Paths[OLE DB Source Output]" endId="Package\Add New DimShippingMethod\Lookup.Inputs[Lookup Input]" name="OLE DB Source Output" startId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output]" />
-
+            <path
+              refId="Package\Add New DimShippingMethod.Paths[Lookup Match Output]"
+              endId="Package\Add New DimShippingMethod\Load staging.Inputs[OLE DB Destination Input]"
+              name="Lookup Match Output"
+              startId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Add New DimShippingMethod.Paths[Lookup No Match Output]"
+              endId="Package\Add New DimShippingMethod\Add New DimShippingMethod.Inputs[OLE DB Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\Add New DimShippingMethod\Lookup.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\Add New DimShippingMethod.Paths[OLE DB Source Output]"
+              endId="Package\Add New DimShippingMethod\Lookup.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\Add New DimShippingMethod\Get Row Changes.Outputs[OLE DB Source Output]" />
           </paths>
-
         </pipeline>
-
       </DTS:ObjectData>
-
     </DTS:Executable>
-
-    <DTS:Executable DTS:refId="Package\Get Database Last Change" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{1BB560D5-01EA-4102-8DC6-22DA5BC9054A}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Get Database Last Change" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
-
+    <DTS:Executable
+      DTS:refId="Package\Get Database Last Change"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{1BB560D5-01EA-4102-8DC6-22DA5BC9054A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Database Last Change"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
       <DTS:Variables />
-
       <DTS:ObjectData>
-
-        <SQLTask:SqlTaskData SQLTask:Connection="{383C25CC-9859-46E9-86F7-E0A4F6F0EC44}" SQLTask:SqlStatementSource="SELECT CONVERT(bigint,MIN_ACTIVE_ROWVERSION())-1 AS dbts" SQLTask:ResultType="ResultSetType_SingleRow">
-
-          <SQLTask:ResultBinding SQLTask:ResultName="dbts" SQLTask:DtsVariableName="User::DBTSValue" />
-
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{383C25CC-9859-46E9-86F7-E0A4F6F0EC44}"
+          SQLTask:SqlStatementSource="SELECT CONVERT(bigint,MIN_ACTIVE_ROWVERSION())-1 AS dbts"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="dbts"
+            SQLTask:DtsVariableName="User::DBTSValue" />
         </SQLTask:SqlTaskData>
-
       </DTS:ObjectData>
-
     </DTS:Executable>
-
-    <DTS:Executable DTS:refId="Package\Get Last DimShippingMethod change" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{44AD9170-3752-45C0-8BAA-ACEC99983CBF}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Get Last DimShippingMethod change" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
-
+    <DTS:Executable
+      DTS:refId="Package\Get Last DimShippingMethod change"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{44AD9170-3752-45C0-8BAA-ACEC99983CBF}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Last DimShippingMethod change"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
       <DTS:Variables />
-
       <DTS:ObjectData>
-
-        <SQLTask:SqlTaskData SQLTask:Connection="{F1B6A4E5-53D5-4B28-9951-220D1BF6A1C0}" SQLTask:SqlStatementSource="SELECT LastRowVersion FROM dbo.ETLWatermark WHERE PipelineName='DimShippingMethod'" SQLTask:ResultType="ResultSetType_SingleRow">
-
-          <SQLTask:ResultBinding SQLTask:ResultName="LastRowVersion" SQLTask:DtsVariableName="User::LastRowValue" />
-
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F1B6A4E5-53D5-4B28-9951-220D1BF6A1C0}"
+          SQLTask:SqlStatementSource="SELECT LastRowVersion FROM dbo.ETLWatermark WHERE PipelineName='DimShippingMethod'"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="LastRowVersion"
+            SQLTask:DtsVariableName="User::LastRowValue" />
         </SQLTask:SqlTaskData>
-
       </DTS:ObjectData>
-
     </DTS:Executable>
-
-    <DTS:Executable DTS:refId="Package\Initialize staging table" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{4608B0A4-CF2C-443D-90B3-11BD6C8B864E}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Initialize staging table" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
-
+    <DTS:Executable
+      DTS:refId="Package\Initialize staging table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{4608B0A4-CF2C-443D-90B3-11BD6C8B864E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Initialize staging table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
       <DTS:Variables />
-
       <DTS:ObjectData>
-
-        <SQLTask:SqlTaskData SQLTask:Connection="{F1B6A4E5-53D5-4B28-9951-220D1BF6A1C0}" SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.StageDimShippingMethod;" />
-
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F1B6A4E5-53D5-4B28-9951-220D1BF6A1C0}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.StageDimShippingMethod;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
-
     </DTS:Executable>
-
-    <DTS:Executable DTS:refId="Package\Sync DimShippingMethod Data" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{D8396377-6B02-4965-B52E-A15CA52B3082}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Sync DimShippingMethod Data" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
-
+    <DTS:Executable
+      DTS:refId="Package\Sync DimShippingMethod Data"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{D8396377-6B02-4965-B52E-A15CA52B3082}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Sync DimShippingMethod Data"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
       <DTS:Variables />
-
       <DTS:ObjectData>
-
-        <SQLTask:SqlTaskData SQLTask:Connection="{F1B6A4E5-53D5-4B28-9951-220D1BF6A1C0}" SQLTask:SqlStatementSource="EXEC dbo.SyncStageDimShippingMethod;" />
-
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F1B6A4E5-53D5-4B28-9951-220D1BF6A1C0}"
+          SQLTask:SqlStatementSource="EXEC dbo.SyncStageDimShippingMethod;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
-
     </DTS:Executable>
-
-    <DTS:Executable DTS:refId="Package\Update LastRowVersion" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{0527F3BE-0DEE-4FB7-9791-EE9A71079619}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Update LastRowVersion" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
-
+    <DTS:Executable
+      DTS:refId="Package\Update LastRowVersion"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{0527F3BE-0DEE-4FB7-9791-EE9A71079619}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update LastRowVersion"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
       <DTS:Variables />
-
       <DTS:ObjectData>
-
-        <SQLTask:SqlTaskData SQLTask:Connection="{F1B6A4E5-53D5-4B28-9951-220D1BF6A1C0}" SQLTask:SqlStatementSource="UPDATE dbo.ETLWatermark SET LastRowVersion=?,LastSuccessAt=SYSUTCDATETIME() WHERE PipelineName='DimShippingMethod';">
-
-          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::DBTSValue" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
-
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F1B6A4E5-53D5-4B28-9951-220D1BF6A1C0}"
+          SQLTask:SqlStatementSource="UPDATE dbo.ETLWatermark SET LastRowVersion=?,LastSuccessAt=SYSUTCDATETIME() WHERE PipelineName='DimShippingMethod';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::DBTSValue"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
         </SQLTask:SqlTaskData>
-
       </DTS:ObjectData>
-
     </DTS:Executable>
-
   </DTS:Executables>
-
   <DTS:PrecedenceConstraints>
-
-    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{BDD70801-2BDF-4A09-A687-9FEEF094CA8D}" DTS:From="Package\Get Database Last Change" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\Get Last DimShippingMethod change" />
-
-    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 1]" DTS:CreationName="" DTS:DTSID="{4ED6CFA0-A7CA-4C24-854B-585CB54A84E6}" DTS:From="Package\Get Last DimShippingMethod change" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 1" DTS:To="Package\Initialize staging table" />
-
-    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 2]" DTS:CreationName="" DTS:DTSID="{6AB86929-0DC3-4F4A-9059-CF767FD7DECD}" DTS:From="Package\Initialize staging table" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 2" DTS:To="Package\Add New DimShippingMethod" />
-
-    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 3]" DTS:CreationName="" DTS:DTSID="{E764AD02-FAF7-4C70-AAC7-F4C3563C2FDB}" DTS:From="Package\Add New DimShippingMethod" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 3" DTS:To="Package\Sync DimShippingMethod Data" />
-
-    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 4]" DTS:CreationName="" DTS:DTSID="{C8E3C185-4473-49BE-8D34-E47CA8E44D23}" DTS:From="Package\Sync DimShippingMethod Data" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 4" DTS:To="Package\Update LastRowVersion" />
-
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{BDD70801-2BDF-4A09-A687-9FEEF094CA8D}"
+      DTS:From="Package\Get Database Last Change"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Get Last DimShippingMethod change" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{4ED6CFA0-A7CA-4C24-854B-585CB54A84E6}"
+      DTS:From="Package\Get Last DimShippingMethod change"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Initialize staging table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{6AB86929-0DC3-4F4A-9059-CF767FD7DECD}"
+      DTS:From="Package\Initialize staging table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Add New DimShippingMethod" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{E764AD02-FAF7-4C70-AAC7-F4C3563C2FDB}"
+      DTS:From="Package\Add New DimShippingMethod"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Sync DimShippingMethod Data" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{C8E3C185-4473-49BE-8D34-E47CA8E44D23}"
+      DTS:From="Package\Sync DimShippingMethod Data"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Update LastRowVersion" />
   </DTS:PrecedenceConstraints>
-
-  <DTS:DesignTimeProperties>&lt;?xml version="1.0"?&gt;
-
-&lt;!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.--&gt;
-
-&lt;!--Si edita manualmente esta sección y comete un error, puede eliminarlo. --&gt;
-
-&lt;!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.--&gt;
-
-&lt;Objects
-
-  Version="8"&gt;
-
-  &lt;!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.--&gt;
-
-  &lt;Package
-
-    design-time-name="Package"&gt;
-
-    &lt;LayoutInfo&gt;
-
-      &lt;GraphLayout
-
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml"&gt;
-
-        &lt;NodeLayout
-
-          Size="173.6,41.6"
-
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="226,42"
           Id="Package\Add New DimShippingMethod"
-
-          TopLeft="20.7,310.3" /&gt;
-
-        &lt;NodeLayout
-
-          Size="204,41.6"
-
+          TopLeft="23.5000000000001,311.5" />
+        <NodeLayout
+          Size="212,42"
           Id="Package\Get Database Last Change"
-
-          TopLeft="5.5,5.49999999999995" /&gt;
-
-        &lt;NodeLayout
-
-          Size="202.4,41.6"
-
+          TopLeft="30.5,5.5" />
+        <NodeLayout
+          Size="262,42"
           Id="Package\Get Last DimShippingMethod change"
-
-          TopLeft="6.30000000000001,107.1" /&gt;
-
-        &lt;NodeLayout
-
-          Size="177.6,41.6"
-
+          TopLeft="5.50000000000003,107.5" />
+        <NodeLayout
+          Size="184,42"
           Id="Package\Initialize staging table"
-
-          TopLeft="18.7,208.7" /&gt;
-
-        &lt;NodeLayout
-
-          Size="174.4,41.6"
-
+          TopLeft="44.5,209.5" />
+        <NodeLayout
+          Size="232,42"
           Id="Package\Sync DimShippingMethod Data"
-
-          TopLeft="20.3000000000001,411.9" /&gt;
-
-        &lt;NodeLayout
-
-          Size="190.4,41.6"
-
+          TopLeft="20.5000000000001,413.5" />
+        <NodeLayout
+          Size="198,42"
           Id="Package\Update LastRowVersion"
-
-          TopLeft="12.3000000000001,513.5" /&gt;
-
-        &lt;EdgeLayout
-
+          TopLeft="37.5000000000001,515.5" />
+        <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-
-          TopLeft="107.5,47.1"&gt;
-
-          &lt;EdgeLayout.Curve&gt;
-
-            &lt;mssgle:Curve
-
+          TopLeft="136.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
               StartConnector="{assembly:Null}"
-
-              EndConnector="0,59.9999999999999"
-
+              EndConnector="0,60"
               Start="0,0"
-
-              End="0,52.4999999999999"&gt;
-
-              &lt;mssgle:Curve.Segments&gt;
-
-                &lt;mssgle:SegmentCollection
-
-                  Capacity="5"&gt;
-
-                  &lt;mssgle:LineSegment
-
-                    End="0,52.4999999999999" /&gt;
-
-                &lt;/mssgle:SegmentCollection&gt;
-
-              &lt;/mssgle:Curve.Segments&gt;
-
-            &lt;/mssgle:Curve&gt;
-
-          &lt;/EdgeLayout.Curve&gt;
-
-          &lt;EdgeLayout.Labels&gt;
-
-            &lt;EdgeLabelCollection /&gt;
-
-          &lt;/EdgeLayout.Labels&gt;
-
-        &lt;/EdgeLayout&gt;
-
-        &lt;EdgeLayout
-
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-
-          TopLeft="107.5,148.7"&gt;
-
-          &lt;EdgeLayout.Curve&gt;
-
-            &lt;mssgle:Curve
-
+          TopLeft="136.5,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
               StartConnector="{assembly:Null}"
-
-              EndConnector="0,59.9999999999999"
-
+              EndConnector="0,60"
               Start="0,0"
-
-              End="0,52.4999999999999"&gt;
-
-              &lt;mssgle:Curve.Segments&gt;
-
-                &lt;mssgle:SegmentCollection
-
-                  Capacity="5"&gt;
-
-                  &lt;mssgle:LineSegment
-
-                    End="0,52.4999999999999" /&gt;
-
-                &lt;/mssgle:SegmentCollection&gt;
-
-              &lt;/mssgle:Curve.Segments&gt;
-
-            &lt;/mssgle:Curve&gt;
-
-          &lt;/EdgeLayout.Curve&gt;
-
-          &lt;EdgeLayout.Labels&gt;
-
-            &lt;EdgeLabelCollection /&gt;
-
-          &lt;/EdgeLayout.Labels&gt;
-
-        &lt;/EdgeLayout&gt;
-
-        &lt;EdgeLayout
-
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-
-          TopLeft="107.5,250.3"&gt;
-
-          &lt;EdgeLayout.Curve&gt;
-
-            &lt;mssgle:Curve
-
+          TopLeft="136.5,251.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
               StartConnector="{assembly:Null}"
-
-              EndConnector="0,59.9999999999999"
-
+              EndConnector="0,60"
               Start="0,0"
-
-              End="0,52.4999999999999"&gt;
-
-              &lt;mssgle:Curve.Segments&gt;
-
-                &lt;mssgle:SegmentCollection
-
-                  Capacity="5"&gt;
-
-                  &lt;mssgle:LineSegment
-
-                    End="0,52.4999999999999" /&gt;
-
-                &lt;/mssgle:SegmentCollection&gt;
-
-              &lt;/mssgle:Curve.Segments&gt;
-
-            &lt;/mssgle:Curve&gt;
-
-          &lt;/EdgeLayout.Curve&gt;
-
-          &lt;EdgeLayout.Labels&gt;
-
-            &lt;EdgeLabelCollection /&gt;
-
-          &lt;/EdgeLayout.Labels&gt;
-
-        &lt;/EdgeLayout&gt;
-
-        &lt;EdgeLayout
-
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-
-          TopLeft="107.5,351.9"&gt;
-
-          &lt;EdgeLayout.Curve&gt;
-
-            &lt;mssgle:Curve
-
+          TopLeft="136.5,353.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
               StartConnector="{assembly:Null}"
-
-              EndConnector="0,59.9999999999999"
-
+              EndConnector="0,60"
               Start="0,0"
-
-              End="0,52.4999999999999"&gt;
-
-              &lt;mssgle:Curve.Segments&gt;
-
-                &lt;mssgle:SegmentCollection
-
-                  Capacity="5"&gt;
-
-                  &lt;mssgle:LineSegment
-
-                    End="0,52.4999999999999" /&gt;
-
-                &lt;/mssgle:SegmentCollection&gt;
-
-              &lt;/mssgle:Curve.Segments&gt;
-
-            &lt;/mssgle:Curve&gt;
-
-          &lt;/EdgeLayout.Curve&gt;
-
-          &lt;EdgeLayout.Labels&gt;
-
-            &lt;EdgeLabelCollection /&gt;
-
-          &lt;/EdgeLayout.Labels&gt;
-
-        &lt;/EdgeLayout&gt;
-
-        &lt;EdgeLayout
-
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-
-          TopLeft="107.5,453.5"&gt;
-
-          &lt;EdgeLayout.Curve&gt;
-
-            &lt;mssgle:Curve
-
+          TopLeft="136.5,455.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
               StartConnector="{assembly:Null}"
-
-              EndConnector="0,59.9999999999999"
-
+              EndConnector="0,60"
               Start="0,0"
-
-              End="0,52.4999999999999"&gt;
-
-              &lt;mssgle:Curve.Segments&gt;
-
-                &lt;mssgle:SegmentCollection
-
-                  Capacity="5"&gt;
-
-                  &lt;mssgle:LineSegment
-
-                    End="0,52.4999999999999" /&gt;
-
-                &lt;/mssgle:SegmentCollection&gt;
-
-              &lt;/mssgle:Curve.Segments&gt;
-
-            &lt;/mssgle:Curve&gt;
-
-          &lt;/EdgeLayout.Curve&gt;
-
-          &lt;EdgeLayout.Labels&gt;
-
-            &lt;EdgeLabelCollection /&gt;
-
-          &lt;/EdgeLayout.Labels&gt;
-
-        &lt;/EdgeLayout&gt;
-
-      &lt;/GraphLayout&gt;
-
-    &lt;/LayoutInfo&gt;
-
-  &lt;/Package&gt;
-
-  &lt;TaskHost
-
-    design-time-name="Package\Add New DimShippingMethod"&gt;
-
-    &lt;LayoutInfo&gt;
-
-      &lt;GraphLayout
-
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph"&gt;
-
-        &lt;NodeLayout
-
-          Size="137.6,41.6"
-
-          Id="Package\Add New DimShippingMethod\Load staging"
-
-          TopLeft="239.5,208.7" /&gt;
-
-        &lt;NodeLayout
-
-          Size="112.8,41.6"
-
-          Id="Package\Add New DimShippingMethod\Lookup"
-
-          TopLeft="251.9,107.1" /&gt;
-
-        &lt;NodeLayout
-
-          Size="173.6,41.6"
-
-          Id="Package\Add New DimShippingMethod\Add New DimShippingMethod"
-
-          TopLeft="5.50000000000007,208.7" /&gt;
-
-        &lt;NodeLayout
-
-          Size="163.2,41.6"
-
-          Id="Package\Add New DimShippingMethod\Get Row Changes"
-
-          TopLeft="226.7,5.49999999999995" /&gt;
-
-        &lt;EdgeLayout
-
-          Id="Package\Add New DimShippingMethod.Paths[OLE DB Source Output]"
-
-          TopLeft="308.3,47.1"&gt;
-
-          &lt;EdgeLayout.Curve&gt;
-
-            &lt;mssgle:Curve
-
-              StartConnector="{assembly:Null}"
-
-              EndConnector="0,59.9999999999999"
-
-              Start="0,0"
-
-              End="0,52.4999999999999"&gt;
-
-              &lt;mssgle:Curve.Segments&gt;
-
-                &lt;mssgle:SegmentCollection
-
-                  Capacity="5"&gt;
-
-                  &lt;mssgle:LineSegment
-
-                    End="0,52.4999999999999" /&gt;
-
-                &lt;/mssgle:SegmentCollection&gt;
-
-              &lt;/mssgle:Curve.Segments&gt;
-
-            &lt;/mssgle:Curve&gt;
-
-          &lt;/EdgeLayout.Curve&gt;
-
-          &lt;EdgeLayout.Labels&gt;
-
-            &lt;EdgeLabelCollection /&gt;
-
-          &lt;/EdgeLayout.Labels&gt;
-
-        &lt;/EdgeLayout&gt;
-
-        &lt;EdgeLayout
-
-          Id="Package\Add New DimShippingMethod.Paths[Lookup No Match Output]"
-
-          TopLeft="290.833333333333,148.7"&gt;
-
-          &lt;EdgeLayout.Curve&gt;
-
-            &lt;mssgle:Curve
-
-              StartConnector="{assembly:Null}"
-
-              EndConnector="-198.533333333333,59.9999999999999"
-
-              Start="0,0"
-
-              End="-198.533333333333,52.4999999999999"&gt;
-
-              &lt;mssgle:Curve.Segments&gt;
-
-                &lt;mssgle:SegmentCollection
-
-                  Capacity="5"&gt;
-
-                  &lt;mssgle:LineSegment
-
-                    End="0,20.5034965034964" /&gt;
-
-                  &lt;mssgle:CubicBezierSegment
-
-                    Point1="0,20.5034965034964"
-
-                    Point2="0,24.5034965034964"
-
-                    Point3="-4,24.5034965034964" /&gt;
-
-                  &lt;mssgle:LineSegment
-
-                    End="-194.533333333333,24.5034965034964" /&gt;
-
-                  &lt;mssgle:CubicBezierSegment
-
-                    Point1="-194.533333333333,24.5034965034964"
-
-                    Point2="-198.533333333333,24.5034965034964"
-
-                    Point3="-198.533333333333,28.5034965034964" /&gt;
-
-                  &lt;mssgle:LineSegment
-
-                    End="-198.533333333333,52.4999999999999" /&gt;
-
-                &lt;/mssgle:SegmentCollection&gt;
-
-              &lt;/mssgle:Curve.Segments&gt;
-
-            &lt;/mssgle:Curve&gt;
-
-          &lt;/EdgeLayout.Curve&gt;
-
-          &lt;EdgeLayout.Labels&gt;
-
-            &lt;mssgm:EdgeLabel
-
-              BoundingBox="-155.073053385417,29.5034965034964,111.6127734375,11.609375"
-
-              RelativePosition="Any" /&gt;
-
-          &lt;/EdgeLayout.Labels&gt;
-
-        &lt;/EdgeLayout&gt;
-
-        &lt;EdgeLayout
-
-          Id="Package\Add New DimShippingMethod.Paths[Lookup Match Output]"
-
-          TopLeft="325.766666666667,148.7"&gt;
-
-          &lt;EdgeLayout.Curve&gt;
-
-            &lt;mssgle:Curve
-
-              StartConnector="{assembly:Null}"
-
-              EndConnector="-17.4666666666666,59.9999999999999"
-
-              Start="0,0"
-
-              End="-17.4666666666666,52.4999999999999"&gt;
-
-              &lt;mssgle:Curve.Segments&gt;
-
-                &lt;mssgle:SegmentCollection
-
-                  Capacity="5"&gt;
-
-                  &lt;mssgle:LineSegment
-
-                    End="0,20.5034965034965" /&gt;
-
-                  &lt;mssgle:CubicBezierSegment
-
-                    Point1="0,20.5034965034965"
-
-                    Point2="0,24.5034965034965"
-
-                    Point3="-4,24.5034965034965" /&gt;
-
-                  &lt;mssgle:LineSegment
-
-                    End="-13.4666666666666,24.5034965034965" /&gt;
-
-                  &lt;mssgle:CubicBezierSegment
-
-                    Point1="-13.4666666666666,24.5034965034965"
-
-                    Point2="-17.4666666666666,24.5034965034965"
-
-                    Point3="-17.4666666666666,28.5034965034965" /&gt;
-
-                  &lt;mssgle:LineSegment
-
-                    End="-17.4666666666666,52.4999999999999" /&gt;
-
-                &lt;/mssgle:SegmentCollection&gt;
-
-              &lt;/mssgle:Curve.Segments&gt;
-
-            &lt;/mssgle:Curve&gt;
-
-          &lt;/EdgeLayout.Curve&gt;
-
-          &lt;EdgeLayout.Labels&gt;
-
-            &lt;mssgm:EdgeLabel
-
-              BoundingBox="-56.9247200520833,29.5034965034965,96.3827734375,11.609375"
-
-              RelativePosition="Any" /&gt;
-
-          &lt;/EdgeLayout.Labels&gt;
-
-        &lt;/EdgeLayout&gt;
-
-      &lt;/GraphLayout&gt;
-
-    &lt;/LayoutInfo&gt;
-
-  &lt;/TaskHost&gt;
-
-&lt;/Objects&gt;</DTS:DesignTimeProperties>
-
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>

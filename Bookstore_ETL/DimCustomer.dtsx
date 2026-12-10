@@ -11,8 +11,8 @@
   DTS:LocaleID="3082"
   DTS:ObjectName="DimCustomer"
   DTS:PackageType="5"
-  DTS:VersionBuild="2"
-  DTS:VersionGUID="{5C01D32F-C8E3-467D-98A2-56FB7DC1626B}">
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{9128CD29-155D-44D3-B8F2-1803DA95A9F9}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -25,7 +25,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Bookstore_DW;Provider=MSOLEDBSQL;Integrated Security=SSPI;Trust Server Certificate=True;" />
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=Bookstore_DW;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Application Name=SSIS-DimCustomer-{73BF0902-5798-4733-B7EA-50DF69F17872}Destino.Bookstore_DW;Trust Server Certificate=True;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -37,7 +37,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Bookstore;Provider=MSOLEDBSQL;Integrated Security=SSPI;Trust Server Certificate=True;" />
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=Bookstore;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=SSIS-DimCustomer-{BC98A49D-0C8B-487C-8698-6A27621F65F9}Origen.Bookstore;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
@@ -903,27 +903,27 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="173.6,41.6"
+          Size="174,42"
           Id="Package\Add New Customers"
           TopLeft="20.7,310.3" />
         <NodeLayout
-          Size="204,41.6"
+          Size="204,42"
           Id="Package\Get Database Last Change"
           TopLeft="5.5,5.49999999999995" />
         <NodeLayout
-          Size="202.4,41.6"
+          Size="202,42"
           Id="Package\Get Last Customer change"
           TopLeft="6.30000000000001,107.1" />
         <NodeLayout
-          Size="177.6,41.6"
+          Size="178,42"
           Id="Package\Initialize staging table"
           TopLeft="18.7,208.7" />
         <NodeLayout
-          Size="174.4,41.6"
+          Size="174,42"
           Id="Package\Sync Cutomers Data"
           TopLeft="20.3000000000001,411.9" />
         <NodeLayout
-          Size="190.4,41.6"
+          Size="190,42"
           Id="Package\Update LastRowVersion"
           TopLeft="12.3000000000001,513.5" />
         <EdgeLayout
